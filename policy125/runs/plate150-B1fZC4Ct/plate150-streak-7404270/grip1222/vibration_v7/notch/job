@@ -1,0 +1,5 @@
+set -e
+python3 -S patch.py
+bash gpu vib7-scanbuild nvcc -O3 -arch=sm_120 --shared -Xcompiler -fPIC fft.cu -o fft.so
+bash gpu vib7-scan bash mps python -u sweep.py
+echo DONE

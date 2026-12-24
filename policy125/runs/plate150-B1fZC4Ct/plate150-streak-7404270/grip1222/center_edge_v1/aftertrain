@@ -1,0 +1,4 @@
+set -eu
+while [ "$(date +%s)" -lt 1797956840 ] && ! grep -q '"phase": "finished"' history.jsonl; do sleep 2;done
+test -s final.npz
+bash gpu edge-eval-8192 bash mps python -u measure.py start best final

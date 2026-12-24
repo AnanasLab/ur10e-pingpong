@@ -1,0 +1,6 @@
+set -eu
+g++ -O3 -march=native -ffp-contract=fast -shared -fPIC long.cpp -o long.so
+for cfg in 'snapshot 0' 'start 0' 'snapshot 1' 'snapshot 3' 'snapshot 8' 'snapshot 4';do
+ set -- $cfg; python -u long_eval.py "$1" 1000 "$2" >"$1-$2.log" 2>&1 &
+done
+wait

@@ -1,0 +1,1 @@
+{"stopped": true, "reason": "test", "peak_tcp": 0.0, "peak_joint_rad_s": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "xyz_rejections": 0, "size_rejections": 0, "wall_rejections": 0, "corner_rejections": 0, "jump_rejections": 0, "isolated_rejections": 0, "decisions": 0, "flights": 0}

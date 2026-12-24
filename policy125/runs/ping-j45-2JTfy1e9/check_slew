@@ -1,0 +1,10 @@
+set -eu
+export BLADE=paper LABEL=primary GRID=wrist SUB=8 DAMP=$(cat primary-damp) LABSTEP=1 WHICH=3
+for z in 6.4 8.0;do 
+ p=()
+ for a in 6 9 12;do
+   out=slew-$z-$a
+   Z_REQUEST=$z J45=$a BAND=0.8 bash simenv slew.py --native --seed 642100 --n 24 --cap 20 --model j9u64 --out "$out" > "$out.log" 2>&1 & p+=("$!")
+ done
+ for i in "${p[@]}";do wait "$i";done
+done

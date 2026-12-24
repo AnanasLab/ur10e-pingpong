@@ -1,0 +1,5 @@
+set -eu
+cd telemetry_v3
+g++ -O3 -march=native -ffp-contract=fast -shared -fPIC steady.cpp -o steady.so
+for w in start snapshot best;do python steady.py "$w" 0 1000 >"$w.log" & done
+wait

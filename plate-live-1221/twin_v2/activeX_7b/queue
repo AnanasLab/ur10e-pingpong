@@ -1,0 +1,4 @@
+for i in 0 1 2 3; do
+ (while ! grep -q '^DONE' twin_v2/activeX_7a/$i.log; do sleep 2;done; sleep 3; bash twin_v2/activeX_7b/start $i)&
+done
+wait

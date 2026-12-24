@@ -1,0 +1,6 @@
+#!/bin/bash
+set -eu
+export BLADE=paper LABEL=primary GRID="${GRID:-short}" SUB=8 DAMP=$(cat primary-damp) LABSTEP=1 WHICH=3
+name="$1"; seed="$2"; cap="$3"; file="${BAND:+b$BAND-}${GRID}-trial-$name-$seed-$cap"
+bash simenv rally.py --native --seed "$seed" --cap "$cap" --n 24 --model "$name" --out "$file" > "$file.log" 2>&1 || { tail -14 "$file.log"; exit 1; }
+tail -1 "$file.log"

@@ -1,0 +1,47 @@
+#!/bin/bash
+set -euo pipefail
+case "${1:-}" in
+    ""|--cameras) ;;
+    *) echo "bash play [--cameras]"; exit 2;;
+esac
+cd "$(dirname "$0")/unified"
+here="$PWD"
+src="../../shadow-paddle-1758a"
+work=$(mktemp -d vision.XXXXXXXX)
+echo "Журнал $here/$work"
+cp "$src"/{vision.py,vision.pt,pose.py,trackgpu.sh,feed.py} "$work/"
+cp {optical.py,tracker.py,entry_gate.py,camera.py,views.json,stream.py} "$work/"
+mkdir "$work/cache"
+cd "$work"
+cleanup() {
+    touch stop
+    if [ -n "${net:-}" ]; then wait "$net" || true; fi
+    touch finished
+    if [ -n "${cam:-}" ]; then wait "$cam" || true; fi
+}
+trap cleanup EXIT
+trap 'exit 130' INT TERM HUP
+export VISION_DEADLINE=$(($(date +%s)+165))
+bash trackgpu.sh optical.py 125 --rally >vision.log 2>&1 &
+net=$!
+for k in $(seq 1 300); do
+    test ! -e ready || break
+    kill -0 "$net" 2>/dev/null || { tail -20 vision.log; exit 1; }
+    sleep .1
+done
+test -e ready || { echo "YOLO не запустилась"; exit 1; }
+PYTHONPATH="$HOME/.local/share/sorbonne-align/sdk" "$HOME/sorbonne-sim/.venv/bin/python" -u feed.py 125 >capture.log 2>&1 &
+cam=$!
+for k in $(seq 1 240); do
+    test ! -e packet.json || break
+    kill -0 "$cam" && kill -0 "$net" || { tail -20 vision.log capture.log; exit 1; }
+    sleep .1
+done
+test -e packet.json || { echo "Нет данных камер"; exit 1; }
+if [ "${1:-}" = --cameras ]; then
+    "$here/../../../run" -B "$here/check_camera.py" "$PWD"
+    tail -6 vision.log
+    wc -l shadow.jsonl
+    exit 0
+fi
+"$here/../../../run" -B -u "$here/play.py" "$PWD"

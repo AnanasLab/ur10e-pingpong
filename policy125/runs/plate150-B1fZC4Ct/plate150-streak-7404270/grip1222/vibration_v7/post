@@ -1,0 +1,7 @@
+set -eu
+until grep -q '^DONE' experiment.log; do sleep 8; done
+py=~/sorbonne-sim/.venv/bin/python
+"$py" compare.py > comparison.json
+bash gpu vib7-fft bash mps python -u fft_trace.py v5 start best final
+"$py" spectrum.py
+echo FFT_DONE

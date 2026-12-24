@@ -1,0 +1,8 @@
+set -eu
+export CUDA_MPS_PIPE_DIRECTORY=/tmp/grip-pipe CUDA_MPS_LOG_DIRECTORY=/work/cache/mps CUDA_MPS_ACTIVE_THREAD_PERCENTAGE=50
+mkdir -p "$CUDA_MPS_PIPE_DIRECTORY" "$CUDA_MPS_LOG_DIRECTORY"
+nvidia-cuda-mps-control -d
+trap 'echo quit | nvidia-cuda-mps-control' EXIT
+echo 'set_default_active_thread_percentage 50' | nvidia-cuda-mps-control
+python -u -c 'import torch;print(torch.cuda.get_device_properties(0));print(torch.ones(1,device="cuda"))'
+"$@"

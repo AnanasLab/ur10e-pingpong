@@ -1,0 +1,112 @@
+{
+  "weights": "initial.npz",
+  "hash": "f26b6dd844df8f0deb91f28776e577cb4aba4d200ecab286bbf8067c4fc561ff",
+  "seed": 394779,
+  "starts_hash": "207961e374ee967fadc17fb2fb4dc121f69c92ea88ca9fbdb9cbe88970a4e77c",
+  "total": {
+    "n": 2048,
+    "ten": 857,
+    "stable": 744,
+    "alive": [
+      805,
+      762,
+      747
+    ],
+    "mean_returns": 48.59326171875,
+    "median_returns": 2.0,
+    "mean_in_band": 45.56103515625
+  },
+  "by_group": {
+    "nominal": {
+      "n": 282,
+      "ten": 279,
+      "stable": 237,
+      "alive": [
+        277,
+        270,
+        268
+      ],
+      "mean_returns": 123.07447052001953,
+      "median_returns": 127.0,
+      "mean_in_band": 113.63829803466797
+    },
+    "shift": {
+      "n": 230,
+      "ten": 227,
+      "stable": 203,
+      "alive": [
+        224,
+        221,
+        219
+      ],
+      "mean_returns": 122.86087036132812,
+      "median_returns": 127.0,
+      "mean_in_band": 115.7478256225586
+    },
+    "0-1": {
+      "n": 293,
+      "ten": 256,
+      "stable": 227,
+      "alive": [
+        232,
+        219,
+        214
+      ],
+      "mean_returns": 96.83959197998047,
+      "median_returns": 124.0,
+      "mean_in_band": 92.5665512084961
+    },
+    "1-2": {
+      "n": 300,
+      "ten": 76,
+      "stable": 61,
+      "alive": [
+        57,
+        41,
+        36
+      ],
+      "mean_returns": 20.979999542236328,
+      "median_returns": 3.0,
+      "mean_in_band": 19.360000610351562
+    },
+    "2-3": {
+      "n": 315,
+      "ten": 19,
+      "stable": 16,
+      "alive": [
+        15,
+        11,
+        10
+      ],
+      "mean_returns": 5.4285712242126465,
+      "median_returns": 1.0,
+      "mean_in_band": 5.114285945892334
+    },
+    "3-4": {
+      "n": 316,
+      "ten": 0,
+      "stable": 0,
+      "alive": [
+        0,
+        0,
+        0
+      ],
+      "mean_returns": 0.42721518874168396,
+      "median_returns": 0.0,
+      "mean_in_band": 0.2531645596027374
+    },
+    "4-5": {
+      "n": 312,
+      "ten": 0,
+      "stable": 0,
+      "alive": [
+        0,
+        0,
+        0
+      ],
+      "mean_returns": 0.13141025602817535,
+      "median_returns": 0.0,
+      "mean_in_band": 0.06410256773233414
+    }
+  }
+}

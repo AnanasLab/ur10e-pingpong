@@ -1,0 +1,7 @@
+set -eu
+g++ -O3 -march=native -ffp-contract=fast -shared -fPIC steady.cpp -o steady.so
+python -u steady.py snapshot 0 100000 >hundred.log &
+python -u steady.py snapshot 16 1000 >half.log &
+python -u steady.py snapshot 1 1000 >level.log &
+python -u steady.py start 0 1000 >prev.log &
+wait

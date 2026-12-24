@@ -1,0 +1,6 @@
+set -eu
+until grep -q '^DONE' sim.log;do sleep 5;done
+cd ../..
+d=twin_v2/select_v8
+for s in report49 paired retrack holdout;do bash launch $d/$s.py >$d/$s.log; done
+echo DONE

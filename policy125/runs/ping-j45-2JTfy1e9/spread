@@ -1,0 +1,5 @@
+set -eu
+export BLADE=paper LABEL=primary GRID=wrist SUB=8 DAMP=$(cat primary-damp) LABSTEP=1 WHICH=3
+name=$1
+bash simenv drive_spread.py --native --seed 764129 --cap 20 --n 24 --model "$name" --out "spread-$name" > "spread-$name.log" 2>&1 || { tail "spread-$name.log";exit 1; }
+tail -1 "spread-$name.log"

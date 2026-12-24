@@ -1,0 +1,10 @@
+set -eu
+export VISION_DEADLINE=$(cat deadline)
+test "$(docker inspect -f '{{.State.Pid}}' elastic_mclaren)" = 177215
+test "$(ps -p 177323 -o args=)" = "python -u fit.py"
+cp runs/left/weights/best.pt stage1.pt
+kill -INT 177323
+for i in $(seq 1 15);do if ! ps -p 177323 >/dev/null; then break;fi;sleep 1;done
+if ps -p 177323 >/dev/null;then exit 2;fi
+sleep 1
+bash gpu.sh fit2.py

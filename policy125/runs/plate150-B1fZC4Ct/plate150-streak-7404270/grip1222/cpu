@@ -1,0 +1,4 @@
+#!/bin/bash
+set -eu
+name="$1"; shift
+exec docker run --init --rm --name "$name" --network none --user "$(id -u):$(id -g)" -e PYTHONDONTWRITEBYTECODE=1 -e OPENBLAS_NUM_THREADS=1 -e OMP_NUM_THREADS=1 -e HOME=/work/cache -v "$PWD:/work" -w /work --entrypoint bash real2sim/geometry:sm120 -c 'exec "$@"' -- "$@"

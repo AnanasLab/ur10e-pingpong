@@ -1,0 +1,18 @@
+set -eu
+cd ~/sorbonne-sim/plate-live-1221
+d=twin_v2/j2_until
+export PRIVACY_CONSENT=N OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+isaac=$HOME/.local/opt/isaac-sim-6.2.0/app/python.sh
+det=$HOME/sorbonne-sim/policy125/runs/vision40-yiFinZ2p/export
+(cd "$det"; sha256sum -c vision.sha256)
+bash rgb_sim "$d/detect.py" >$d/det.log 2>&1 &
+dp=$!
+bash launch "$d/actor.py" >$d/actor.log 2>&1 &
+ap=$!
+"$isaac" "$d/render.py" >$d/render.log 2>&1 &
+rp=$!
+until grep -q "^READY" $d/actor.log && grep -q '^READY' $d/render.log && grep -q '^READY' $d/det.log;do kill -0 "$ap" && kill -0 "$dp" && kill -0 "$rp" || exit 1;sleep 2;done
+"$isaac" "$d/sim.py" >$d/sim.log 2>&1
+touch "$d/done"
+python3 -S -c 'import socket,sys; [socket.socket(socket.AF_UNIX).connect(sys.argv[1]+"/"+k+".sock") for k in ("actor","rgb","det")]' "$d" || true
+grep '^DONE' $d/sim.log

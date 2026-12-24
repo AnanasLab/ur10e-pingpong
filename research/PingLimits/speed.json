@@ -1,0 +1,52 @@
+[
+  {
+    "name": "orig",
+    "acc": 3,
+    "rate": 2.0,
+    "request": 0.35,
+    "period": 0.496,
+    "peak": 0.18999504428223954,
+    "joint_max": 0.380633508846655,
+    "blocked": 0
+  },
+  {
+    "name": "servo",
+    "acc": 6,
+    "rate": 2.0,
+    "request": 0.35,
+    "period": 0.496,
+    "peak": 0.24457332863410597,
+    "joint_max": 0.4905390139586867,
+    "blocked": 0
+  },
+  {
+    "name": "wide",
+    "acc": 6,
+    "rate": 3.2,
+    "request": 0.35,
+    "period": 0.496,
+    "peak": 0.35032466983053623,
+    "joint_max": 0.7031684717284382,
+    "blocked": 0
+  },
+  {
+    "name": "half",
+    "acc": 4.5,
+    "rate": 3.2,
+    "request": 0.35,
+    "period": 0.496,
+    "peak": 0.27898849717021956,
+    "joint_max": 0.5591244990382138,
+    "blocked": 0
+  },
+  {
+    "name": "plan",
+    "acc": 3,
+    "rate": 3.2,
+    "request": 0.35,
+    "period": 0.496,
+    "peak": 0.1899300765146497,
+    "joint_max": 0.38056491612520466,
+    "blocked": 0
+  }
+]

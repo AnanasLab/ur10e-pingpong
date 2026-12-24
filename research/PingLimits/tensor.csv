@@ -1,0 +1,14 @@
+name,n,ten,stable,wins,losses,median10cm
+cmp-tiny-best_orig_80,1024,276,0,0,0,6.7
+cmp-tiny-best_orig_range,1024,678,454,0,0,28.4
+cmp-tiny-best_servo_80,1024,304,0,0,0,7.0
+cmp-tiny-best_servo_range,1024,701,442,22,34,27.6
+cmp-tiny-best_plan_80,1024,241,0,0,0,10.6
+cmp-tiny-best_half_80,1024,818,0,0,0,22.1
+cmp-tiny-best_wide_80,1024,915,0,0,0,22.1
+cmp-tiny-best_wide_range,1024,937,471,40,23,25.8
+cmp-tiny-best_tuned_80,1024,998,800,800,0,27.7
+more-best_orig_80,1024,269,0,0,0,6.6
+more-best_orig_range,1024,672,411,12,55,29.0
+more-best_wide_80,1024,964,233,233,0,25.1
+more-best_wide_range,1024,960,717,263,0,27.8

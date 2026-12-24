@@ -1,0 +1,5 @@
+#!/bin/bash
+set -eu
+root=$HOME/sorbonne-sim
+win=$root/winter-20261216
+exec docker run --init --rm --name "$1" --network none --gpus device=0 --shm-size=1g --user "$(id -u):$(id -g)" -e PYTHONDONTWRITEBYTECODE=1 -e OMP_NUM_THREADS=1 -e OPENBLAS_NUM_THREADS=1 -e MKL_NUM_THREADS=1 -e HOME=/work/cache -e MUJOCO_GL=disable -e PYTHONPATH="/work:/work/common:$win:$win/scene" -e PING_ROOM="$win/scene" -e PING_DETECTOR=chroma -v "$win/sdk/spec.json:$win/sdk/spec.json:ro" -v "$win/scene:$win/scene:ro" -v "$win/sorbonne_control:$win/sorbonne_control:ro" -v "$root/.venv/lib/python3.12/site-packages:/labdeps:ro" -v "$PWD:/work" -w /work --entrypoint python real2sim/geometry:sm120 -B -u -c 'import sys,runpy;sys.path.append("/labdeps");sys.argv=sys.argv[1:];runpy.run_path(sys.argv[0],run_name="__main__")' "${@:2}"

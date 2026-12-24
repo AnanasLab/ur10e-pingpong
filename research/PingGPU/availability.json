@@ -1,0 +1,47 @@
+[
+  {
+    "lo": 0.3,
+    "hi": 0.35,
+    "n": 69,
+    "mismatch": 0,
+    "RGB": 52,
+    "projection": 52,
+    "xyz2mm": 64
+  },
+  {
+    "lo": 0.35,
+    "hi": 0.4,
+    "n": 65,
+    "mismatch": 2,
+    "RGB": 51,
+    "projection": 53,
+    "xyz2mm": 65
+  },
+  {
+    "lo": 0.4,
+    "hi": 0.45,
+    "n": 70,
+    "mismatch": 1,
+    "RGB": 2,
+    "projection": 3,
+    "xyz2mm": 70
+  },
+  {
+    "lo": 0.45,
+    "hi": 0.5,
+    "n": 52,
+    "mismatch": 0,
+    "RGB": 0,
+    "projection": 0,
+    "xyz2mm": 52
+  },
+  {
+    "lo": 0.3,
+    "hi": 0.5,
+    "n": 256,
+    "mismatch": 3,
+    "RGB": 105,
+    "projection": 108,
+    "xyz2mm": 251
+  }
+]

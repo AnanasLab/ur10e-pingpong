@@ -1,0 +1,9 @@
+set -eu
+for seed in 761901 761902 761903 761904; do
+ p=()
+ for spec in old6:6 old9:9 j6u64:6 j9u64:9;do
+   tag=${spec%:*}
+   J45=${spec#*:} BAND=0.85 bash verify "$tag" "$seed" 20 > "$tag.$seed.midlog" 2>&1 & p+=("$!")
+ done
+ for i in "${p[@]}";do wait "$i";done
+done

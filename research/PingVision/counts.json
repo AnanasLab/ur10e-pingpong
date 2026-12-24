@@ -1,0 +1,62 @@
+{
+  "train": {
+    "views": 18600,
+    "triples": 6200,
+    "side0": 3000,
+    "pad": 18600,
+    "visible": 12764,
+    "ball": 12741,
+    "side1": 3200,
+    "episodes": 1550
+  },
+  "val": {
+    "views": 1800,
+    "triples": 600,
+    "side0": 304,
+    "pad": 1800,
+    "visible": 1251,
+    "ball": 1250,
+    "side1": 296,
+    "episodes": 150
+  },
+  "calib": {
+    "views": 2520,
+    "triples": 840,
+    "side1": 368,
+    "pad": 2520,
+    "visible": 1133,
+    "ball": 1132,
+    "side0": 472,
+    "episodes": 420
+  },
+  "test": {
+    "views": 4800,
+    "triples": 1600,
+    "side1": 728,
+    "pad": 4800,
+    "visible": 3334,
+    "ball": 3331,
+    "side0": 872,
+    "episodes": 400
+  },
+  "stress": {
+    "views": 2304,
+    "triples": 768,
+    "side1": 396,
+    "pad": 2304,
+    "visible": 1583,
+    "ball": 1582,
+    "side0": 372,
+    "episodes": 192
+  },
+  "arcs": {
+    "views": 5181,
+    "triples": 1727,
+    "side1": 982,
+    "pad": 5181,
+    "visible": 4405,
+    "ball": 4400,
+    "side0": 745,
+    "episodes": 32
+  }
+}

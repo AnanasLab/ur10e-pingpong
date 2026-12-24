@@ -1,0 +1,11 @@
+set -eu
+for a in 9 6;do
+ tag=j${a}u64
+ for tick in {1..300};do test -e "$tag.npz" && break; sleep 2;done
+ test -e "$tag.npz"
+ for b in 0.9 1.0;do 
+   J45=$a BAND=$b bash verify "$tag" 571194 100 > "$tag.$b.longlog" 2>&1 & p+=("$!")
+ done
+ J45=$a bash spread "$tag" > "$tag.spreadlog" 2>&1 & p+=("$!")
+done
+for i in "${p[@]}";do wait "$i";done

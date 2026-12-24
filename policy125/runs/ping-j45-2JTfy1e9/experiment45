@@ -1,0 +1,7 @@
+set -eu
+for a in 9 6 12;do
+  tag=j${a}u64
+  J45=$a GRID=smoothw bash gpu tune45.py > "$tag.train" 2>&1
+  J45=$a bash series "$tag" 642100 20 > "$tag.lablog" 2>&1 & p+=("$!")
+done
+for i in "${p[@]}";do wait "$i";done

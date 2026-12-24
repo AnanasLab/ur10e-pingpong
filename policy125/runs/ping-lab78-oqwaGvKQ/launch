@@ -1,0 +1,8 @@
+set -eu
+export BLADE="$1" LABEL="$2" GRID=short SUB=8
+bash lab scene.py > "$2-build.log"
+bash lab fit_contact.py >> "$2-build.log"
+export DAMP=$(cat "$2-damp")
+bash lab scene.py >> "$2-build.log"
+if [ "$BLADE" = paper ]; then export STORE=yes;fi
+bash sim rally.py --native --seed 515814 --n 24 --cap 100 --dynamics --out "$2" > "$2.log" 2>&1

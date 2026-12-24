@@ -1,0 +1,10 @@
+from pathlib import Path
+s=Path('audit.cu').read_text().replace("diag[14]","diag[24]").replace("r<14;r++","r<24;r++").replace("l<14;l++","l<24;l++").replace("stats+i*48","stats+i*58")
+for base,i,sign in [('reward-=.0015f*(fminf',14,'-'),('reward-=.0015f*(sq',15,'-'),('reward-=.75f',16,'-'),('reward+=1.f*bell',17,'+'),('rew-=.001f',18,'-')]:
+ line=next(l.strip() for l in s.splitlines() if l.strip().startswith(base))
+ s=s.replace(line,line+'a.diag[%d]+='%i+line.split('=',1)[1])
+s=s.replace("a.diag[11]+=",'''a.diag[19]+=big;a.diag[20]+=small;a.diag[21]+=energy;a.diag[22]+=brake;a.diag[23]+=jcost;
+ a.diag[11]+=''')
+Path("parts.cu").write_text(s)
+Path("parts_env.py").write_text(Path('audit_env.py').read_text().replace('alloc(48)','alloc(58)').replace('audit.so','parts.so'))
+Path("parts.py").write_text(Path("audit.py").read_text().replace('audit_env','parts_env').replace('-audit','-parts'))

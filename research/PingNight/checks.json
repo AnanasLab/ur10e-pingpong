@@ -1,0 +1,13 @@
+{
+  "125ticks_max_m_rotation_matrix_entry_joint_goal_rad": [
+    3.0908815584665078e-06,
+    1.4153617256604917e-06,
+    6.6404458638480435e-06
+  ],
+  "mlp_cpu_export_max_error": 4.172325134277344e-07,
+  "stack_cpu_export_max_error": 3.5762786865234375e-07,
+  "tiny_cpu_export_max_error": 3.5762786865234375e-07,
+  "initial_vxy_max": 0.134764164686203,
+  "initial_xy_max": 0.023976709693670273,
+  "reset_cases": 1024
+}

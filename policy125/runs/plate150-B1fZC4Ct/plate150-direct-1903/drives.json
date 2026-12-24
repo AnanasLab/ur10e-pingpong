@@ -1,0 +1,158 @@
+[
+  {
+    "group": "fit",
+    "file": "../ping-bridge-1214/dry-stroke-47698b8702884496bf9213e5b638a4b5.json",
+    "joint_rmse_mrad": 0.05406497619856151,
+    "tail_ms": 112,
+    "tail_rms_rad_s": 0.0018989657162372302,
+    "params": [
+      17.180210253785717,
+      0.6956004923148713,
+      0.21917241088998213
+    ]
+  },
+  {
+    "group": "fit",
+    "file": "../ping-bridge-1214/repeat-182fdd7031fb4554b47af9a57d9f0808.json",
+    "joint_rmse_mrad": 0.055473483620980805,
+    "tail_ms": 112,
+    "tail_rms_rad_s": 0.0019645127043226487,
+    "params": [
+      17.076213501602485,
+      0.6950661387891292,
+      0.15082757736552552
+    ]
+  },
+  {
+    "group": "fit",
+    "file": "../ping-bridge-1214/repeat-64ef57b0f2764270b0829ea625063550.json",
+    "joint_rmse_mrad": 0.05302051210557116,
+    "tail_ms": 112,
+    "tail_rms_rad_s": 0.0019227590445638348,
+    "params": [
+      17.04762127299976,
+      0.6940171071714398,
+      0.14514788574276571
+    ]
+  },
+  {
+    "group": "fit",
+    "file": "../ping-bridge-1214/repeat-e0863b6d2ea54da88715bf7a75b502b5.json",
+    "joint_rmse_mrad": 0.056470400164962714,
+    "tail_ms": 112,
+    "tail_rms_rad_s": 0.0020142420688174056,
+    "params": [
+      17.031238969759734,
+      0.6938794768672867,
+      0.12564892133231403
+    ]
+  },
+  {
+    "group": "held",
+    "file": "../ping-bridge-1214/repeat-67f1714855de4d43aa0122fdfeea455c.json",
+    "joint_rmse_mrad": 0.05380002630545768,
+    "tail_ms": 112,
+    "tail_rms_rad_s": 0.001841169834009272,
+    "params": [
+      16.965110821773287,
+      0.6919852165367959,
+      0.09902874251169
+    ]
+  },
+  {
+    "group": "held",
+    "file": "../ping-bridge-1214/repeat-ba8dc0a3fee04e5cb3aac54211c92048.json",
+    "joint_rmse_mrad": 0.04823521536778359,
+    "tail_ms": 104,
+    "tail_rms_rad_s": 0.0018570158221546643,
+    "params": [
+      17.03542832551775,
+      0.6931744926914558,
+      0.14457973066299135
+    ]
+  },
+  {
+    "group": "held",
+    "file": "../ping-bridge-1214/repeat-bcd8a27197984bc5bd2f172784d59a1a.json",
+    "joint_rmse_mrad": 0.05020058629465345,
+    "tail_ms": 112,
+    "tail_rms_rad_s": 0.001858899759896002,
+    "params": [
+      17.03347396761984,
+      0.6933885656564454,
+      0.13674108732504367
+    ]
+  },
+  {
+    "group": "series",
+    "file": "../ping-bridge-1214/series-544129e6207a468aaafaf59e32f4281d/001-trial-1.json",
+    "joint_rmse_mrad": 0.049707414212230946,
+    "tail_ms": 128,
+    "tail_rms_rad_s": 0.0015873656112497454,
+    "params": [
+      16.7500056804939,
+      0.6853705557244907,
+      1.3828429609791173e-16
+    ]
+  },
+  {
+    "group": "series",
+    "file": "../ping-bridge-1214/series-544129e6207a468aaafaf59e32f4281d/002-trial-2.json",
+    "joint_rmse_mrad": 0.055136216764149565,
+    "tail_ms": 112,
+    "tail_rms_rad_s": 0.0017723331736784148,
+    "params": [
+      16.79794962447341,
+      0.6888479351693976,
+      0.009580508518465626
+    ]
+  },
+  {
+    "group": "series",
+    "file": "../ping-bridge-1214/series-96d1a5883624488bb4c8159184904d6c/001-trial-1.json",
+    "joint_rmse_mrad": 0.05217034634525644,
+    "tail_ms": 120,
+    "tail_rms_rad_s": 0.0016652060867650264,
+    "params": [
+      16.73059170327909,
+      0.6849874056209228,
+      1.8232086475434956e-11
+    ]
+  },
+  {
+    "group": "ball",
+    "file": "../ping-bridge-1214/unified/vision.Iv81PWZJ/motion.json",
+    "joint_rmse_mrad": 0.049375578842924525,
+    "tail_ms": 120,
+    "tail_rms_rad_s": 0.0021048786723946245,
+    "params": [
+      16.99405968958963,
+      0.6929385844128297,
+      0.3589894535083918
+    ]
+  },
+  {
+    "group": "ball",
+    "file": "../ping-bridge-1214/unified/vision.UOpGEFIt/motion.json",
+    "joint_rmse_mrad": 0.04425509799640684,
+    "tail_ms": 144,
+    "tail_rms_rad_s": 0.0021670322831824247,
+    "params": [
+      17.2904231415784,
+      0.7020791003050108,
+      0.33337358699707054
+    ]
+  },
+  {
+    "group": "ball",
+    "file": "../ping-bridge-1214/unified/vision.ZYT0Px4g/motion.json",
+    "joint_rmse_mrad": 0.04512975216664006,
+    "tail_ms": 120,
+    "tail_rms_rad_s": 0.0019938621485226325,
+    "params": [
+      17.07583182199836,
+      0.6960411572897706,
+      0.26180673611191263
+    ]
+  }
+]

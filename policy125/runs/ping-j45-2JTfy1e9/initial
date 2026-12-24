@@ -1,0 +1,5 @@
+set -eu
+for a in 6 9 12;do
+ J45=$a bash series old$a 642100 20 > old$a.lablog 2>&1 & p+=("$!")
+done
+for i in "${p[@]}";do wait "$i";done

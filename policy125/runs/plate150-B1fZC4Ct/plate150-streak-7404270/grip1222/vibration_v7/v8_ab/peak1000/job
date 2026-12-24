@@ -1,0 +1,4 @@
+set -eu
+python3 -S build.py
+bash gpu v8-peak bash -c 'for k in 100 1000;do nvcc -O3 -DCAP=$k -arch=sm_120 --shared -Xcompiler -fPIC fft.cu -o fft.so && bash mps python -u test.py $k || exit 1;done'
+echo DONE

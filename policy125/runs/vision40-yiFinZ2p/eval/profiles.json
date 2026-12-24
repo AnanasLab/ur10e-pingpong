@@ -1,0 +1,38 @@
+{
+  "wrist": {
+    "serial": "218622271876",
+    "present": true,
+    "model": "RealSense D405",
+    "usb": "2.1",
+    "size": [
+      424,
+      240
+    ],
+    "yuyv60": true,
+    "max_intrinsic_delta_px": 0.0
+  },
+  "left": {
+    "serial": "333422301701",
+    "present": true,
+    "model": "RealSense D455",
+    "usb": "3.2",
+    "size": [
+      640,
+      480
+    ],
+    "yuyv60": true,
+    "max_intrinsic_delta_px": 0.0
+  },
+  "right": {
+    "serial": "341522301364",
+    "present": true,
+    "model": "RealSense D455",
+    "usb": "3.2",
+    "size": [
+      640,
+      480
+    ],
+    "yuyv60": true,
+    "max_intrinsic_delta_px": 0.0
+  }
+}

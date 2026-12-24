@@ -1,0 +1,5 @@
+set -eu
+bash gpu j2build nvcc -O3 -arch=sm_120 --shared -Xcompiler -fPIC sim.cu -o sim.so
+bash gpu j2probe bash mps python -u probe4.py
+bash gpu j2train bash mps python -u train_cuda.py 8192 96 16384 $(($(date +%s)+1800)) >train.log 2>&1
+echo DONE

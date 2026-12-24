@@ -1,0 +1,3 @@
+export PRIVACY_CONSENT=N OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+d=twin_v2/activeX_7b
+for n in "$@"; do WORKER=$n nohup ~/.local/opt/isaac-sim-6.2.0/app/python.sh $d/test.py >$d/$n.log 2>&1 </dev/null & echo $!;done

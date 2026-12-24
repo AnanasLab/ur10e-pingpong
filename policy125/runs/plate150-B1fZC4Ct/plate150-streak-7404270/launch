@@ -1,0 +1,4 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+exec bash gpu plate150-streak-7404270 python -u train_cuda.py 16384 96 32768 1797884546

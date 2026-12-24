@@ -1,0 +1,6 @@
+set -e
+until grep -q '^DONE' fine.log; do sleep 2; done
+sed -e 's/\[70,73,75,77,80,83\]/[77,80,81]/' -e 's/for freq,width in .*/for freq,width in itertools.product([5.7,5.9,6],[.5,.75,1,1.25]):/' fine.py > center.py
+bash gpu vib7-center bash mps python -u center.py
+~/sorbonne-sim/.venv/bin/python report.py
+echo DONE

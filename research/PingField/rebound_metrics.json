@@ -1,0 +1,225 @@
+[
+  {
+    "e": "speed",
+    "still": false,
+    "n": 64,
+    "mean_full": 4.28,
+    "five": 27,
+    "ten": 0,
+    "held": 0,
+    "first_mm": 205.1,
+    "second_mm": 118.0,
+    "fifth_mm": 46.3,
+    "first_active_speed_mm_s": 70.5,
+    "short_arc": 61,
+    "reasons": {
+      "timeout": 61,
+      "Stroke boundary": 3
+    }
+  },
+  {
+    "e": 0.729,
+    "still": false,
+    "n": 64,
+    "mean_full": 3.47,
+    "five": 0,
+    "ten": 0,
+    "held": 0,
+    "first_mm": 212.2,
+    "second_mm": 126.4,
+    "fifth_mm": 23.8,
+    "first_active_speed_mm_s": 70.4,
+    "short_arc": 63,
+    "reasons": {
+      "timeout": 47,
+      "end": 17
+    }
+  },
+  {
+    "e": 0.85,
+    "still": false,
+    "n": 64,
+    "mean_full": 6.94,
+    "five": 46,
+    "ten": 4,
+    "held": 0,
+    "first_mm": 287.5,
+    "second_mm": 227.3,
+    "fifth_mm": 115.2,
+    "first_active_speed_mm_s": 75.7,
+    "short_arc": 32,
+    "reasons": {
+      "timeout": 28,
+      "miss": 15,
+      "Stroke boundary": 17,
+      "end": 4
+    }
+  },
+  {
+    "e": 0.9,
+    "still": false,
+    "n": 64,
+    "mean_full": 6.0,
+    "five": 33,
+    "ten": 11,
+    "held": 0,
+    "first_mm": 321.7,
+    "second_mm": 281.2,
+    "fifth_mm": 180.9,
+    "first_active_speed_mm_s": 75.8,
+    "short_arc": 0,
+    "reasons": {
+      "Stroke boundary": 41,
+      "end": 11,
+      "miss": 12
+    }
+  },
+  {
+    "e": 0.95,
+    "still": false,
+    "n": 64,
+    "mean_full": 4.64,
+    "five": 26,
+    "ten": 5,
+    "held": 4,
+    "first_mm": 357.6,
+    "second_mm": 341.7,
+    "fifth_mm": 283.8,
+    "first_active_speed_mm_s": 76.0,
+    "short_arc": 0,
+    "reasons": {
+      "miss": 2,
+      "Stroke boundary": 60,
+      "timeout": 2
+    }
+  },
+  {
+    "e": 0.975,
+    "still": false,
+    "n": 64,
+    "mean_full": 3.77,
+    "five": 13,
+    "ten": 0,
+    "held": 0,
+    "first_mm": 376.1,
+    "second_mm": 373.6,
+    "fifth_mm": 333.9,
+    "first_active_speed_mm_s": 75.5,
+    "short_arc": 0,
+    "reasons": {
+      "Stroke boundary": 60,
+      "miss": 4
+    }
+  },
+  {
+    "e": "speed",
+    "still": true,
+    "n": 64,
+    "mean_full": 3.19,
+    "five": 0,
+    "ten": 0,
+    "held": 0,
+    "first_mm": 204.5,
+    "second_mm": 103.2,
+    "fifth_mm": 33.3,
+    "first_active_speed_mm_s": 0.0,
+    "short_arc": 59,
+    "reasons": {
+      "timeout": 60,
+      "miss": 4
+    }
+  },
+  {
+    "e": 0.729,
+    "still": true,
+    "n": 64,
+    "mean_full": 2.75,
+    "five": 0,
+    "ten": 0,
+    "held": 0,
+    "first_mm": 211.4,
+    "second_mm": 108.9,
+    "fifth_mm": 16.8,
+    "first_active_speed_mm_s": 0.0,
+    "short_arc": 62,
+    "reasons": {
+      "end": 15,
+      "timeout": 46,
+      "miss": 3
+    }
+  },
+  {
+    "e": 0.85,
+    "still": true,
+    "n": 64,
+    "mean_full": 4.91,
+    "five": 49,
+    "ten": 0,
+    "held": 0,
+    "first_mm": 285.3,
+    "second_mm": 196.5,
+    "fifth_mm": 67.9,
+    "first_active_speed_mm_s": 0.0,
+    "short_arc": 46,
+    "reasons": {
+      "miss": 23,
+      "timeout": 41
+    }
+  },
+  {
+    "e": 0.9,
+    "still": true,
+    "n": 64,
+    "mean_full": 6.03,
+    "five": 43,
+    "ten": 0,
+    "held": 0,
+    "first_mm": 318.7,
+    "second_mm": 244.1,
+    "fifth_mm": 113.9,
+    "first_active_speed_mm_s": 0.0,
+    "short_arc": 25,
+    "reasons": {
+      "miss": 39,
+      "timeout": 23,
+      "end": 2
+    }
+  },
+  {
+    "e": 0.95,
+    "still": true,
+    "n": 64,
+    "mean_full": 6.44,
+    "five": 38,
+    "ten": 18,
+    "held": 0,
+    "first_mm": 353.8,
+    "second_mm": 298.0,
+    "fifth_mm": 189.2,
+    "first_active_speed_mm_s": 0.0,
+    "short_arc": 0,
+    "reasons": {
+      "miss": 50,
+      "end": 14
+    }
+  },
+  {
+    "e": 0.975,
+    "still": true,
+    "n": 64,
+    "mean_full": 5.97,
+    "five": 34,
+    "ten": 14,
+    "held": 0,
+    "first_mm": 372.0,
+    "second_mm": 328.5,
+    "fifth_mm": 224.5,
+    "first_active_speed_mm_s": 0.0,
+    "short_arc": 0,
+    "reasons": {
+      "miss": 52,
+      "end": 8,
+      "timeout": 4
+    }
+  }
+]

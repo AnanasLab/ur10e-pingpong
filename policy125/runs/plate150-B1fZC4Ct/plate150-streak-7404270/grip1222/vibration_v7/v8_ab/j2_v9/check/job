@@ -1,0 +1,6 @@
+set -eu
+until grep -q '^DONE' ../log;do sleep 10;done
+cp ../best.npz ../final.npz .
+bash gpu j2check bash -c 'nvcc -O3 -DCAP=100 -arch=sm_120 --shared -Xcompiler -fPIC fft.cu -o fft.so && bash mps python -u test.py 100 free_best final best'
+~/sorbonne-sim/.venv/bin/python result.py
+echo DONE

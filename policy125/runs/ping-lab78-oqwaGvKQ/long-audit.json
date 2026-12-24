@@ -1,0 +1,32 @@
+{
+  "triplets": 69147,
+  "detected": [
+    35129,
+    69001,
+    68977
+  ],
+  "views_available": [
+    146,
+    24,
+    33848,
+    35129
+  ],
+  "triplets_with_trace": 20736,
+  "triangulated": 20566,
+  "position_error_mm_p10_p50_p90_p99": [
+    0.277,
+    0.615,
+    1.485,
+    2.508
+  ],
+  "abs_z_error_mm_p10_p50_p90_p99": [
+    0.054,
+    0.282,
+    0.589,
+    0.892
+  ],
+  "trace_end_s": 14.400000000000729,
+  "ticks": 144078,
+  "blocked": 0,
+  "contacts": 2424
+}

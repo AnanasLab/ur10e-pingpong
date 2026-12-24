@@ -1,0 +1,7 @@
+set -eu
+cd ~/sorbonne-sim/plate-live-1221
+d=twin_v2/real_yolo
+export PRIVACY_CONSENT=N OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+isaac=$HOME/.local/opt/isaac-sim-6.2.0/app/python.sh
+det=$HOME/sorbonne-sim/policy125/runs/vision40-yiFinZ2p/export
+docker run --rm --name real-yolo-eval --network none --gpus device=0 --user "$(id -u):$(id -g)" -v "$PWD:/work:ro" -v "$PWD/$d:/work/$d" -v "$det:/det:ro" -v "$HOME/sorbonne-sim/policy125/runs/pingnano-20261214-5ocuuk3r/vendor:/vendor:ro" -e YOLO_OFFLINE=true -e PYTHONPATH=/work:/det:/vendor -e HOME=/tmp -e OPENBLAS_NUM_THREADS=1 -e OMP_NUM_THREADS=1 -w /work --entrypoint python real2sim/geometry:sm120 -Bu "$d/predict.py"

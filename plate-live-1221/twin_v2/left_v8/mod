@@ -1,0 +1,14 @@
+from pathlib import Path
+p=Path('detect.py')
+s=p.read_text().replace('   det=net.batch(imgs)[0][:,0,:].astype(float)', '''   patches=[imgs[1][y:y+160,100:260] for y in (0,116)]
+   raw=net.batch(imgs+patches)[0][:,0,:].astype(float)
+   det=raw[:3].copy()
+   for b,y0 in zip(raw[3:],(0,116)):
+    if b[4]<.25 or not 7<b[2]<34 or not 7<b[3]<34:continue
+    if min(b[0],b[1],160-b[0],160-b[1])<max(b[2],b[3])/2+1:continue
+    if det[1,4]<.25:det[1]=b+[100,y0,0,0,0]
+''').replace('c.sendall(np.r_[det.flatten(),res.flatten()', 'c.sendall(np.r_[det.flatten(),res.flatten()').replace('else np.r_[hit[0],hit[1],hit[2]]].astype', 'else np.r_[hit[0],hit[1],hit[2]],raw[1]].astype')
+p.write_text(s)
+p=Path('sim.py')
+s=p.read_text().replace('a=read(nf,38)','a=read(nf,43)').replace('a[33:],arm','a[33:38],arm').replace('vision=[]','vision=[];base_boxes=[]').replace('    vision.append','    base_boxes.append(a[38:43]);vision.append').replace('vision=vision)','vision=vision,base_boxes=base_boxes)').replace('for index,(name,info) in enumerate(cases.items()):', '''for index,(name,info) in sorted(enumerate(cases.items()),key=lambda z:z[1][0] not in ("s_D_-5","s_Y_-5")):''')
+p.write_text(s)

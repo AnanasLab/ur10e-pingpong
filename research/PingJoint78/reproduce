@@ -1,0 +1,12 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+GRID=compare bash local rally.py --n 256 --cap 100 --seed 418847 --out field
+GRID=compare bash local rally.py --n 256 --cap 10 --seed 418847 --out motion --dynamics
+GRID=short bash local rally.py --n 128 --seed 765432 --cap 100 --starts full --grip nominal --out broad
+GRID=short bash local rally.py --n 128 --seed 765432 --cap 100 --starts full --grip random --out stress
+GRID=limits bash local rally.py --n 128 --seed 418875 --cap 15 --out limits
+bash lab calibration.py
+GRID=short bash lab rally.py --n 24 --seed 515814 --native --cap 25 --out native24
+bash longtest
+bash local report.py

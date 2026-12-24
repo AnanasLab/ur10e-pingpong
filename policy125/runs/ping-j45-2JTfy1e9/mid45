@@ -1,0 +1,9 @@
+set -eu
+J45=9 BAND=0.9 bash verify old9 571194 100 > old9.0.9.longlog 2>&1 & p+=("$!")
+for spec in old6:6 old9:9 j9u64:9 j6u64:6 j12u64:12;do
+ tag=${spec%:*}
+ for tick in {1..300};do test -e "$tag.npz" && break; sleep 2;done
+ test -e "$tag.npz"
+ J45=${spec#*:} BAND=0.85 bash verify "$tag" 642100 20 > "$tag.midlog" 2>&1 & p+=("$!")
+done
+for i in "${p[@]}";do wait "$i";done

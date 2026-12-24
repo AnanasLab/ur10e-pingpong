@@ -1,0 +1,8 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+for i in 0 1 2; do
+    GRID=short bash lab rally.py --n 24 --seed 515814 --native --cap 100 --chunk "$i" --out "chunk$i" > "chunk$i.log" 2>&1 &
+done
+wait
+bash local combine.py

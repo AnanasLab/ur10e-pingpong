@@ -1,0 +1,6 @@
+set -eu
+unset SUB LABEL DAMP LABSTEP
+export BLADE=rally
+bash lab identify.py
+bash lab scene.py 
+bash lab -c 'from validate import check;check()'

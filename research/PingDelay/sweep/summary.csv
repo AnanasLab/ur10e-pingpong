@@ -1,0 +1,3 @@
+group,n,target,full20,median_hits,cm_last5,low,miss,timeout,unused_frames_pct,cam_p50,cam_p95,cmd_p50,cmd_p95,frame_to_command_p50,frame_to_command_p95,stroke_500ms_mm,blocks,policy_cpu_ms_p95,policy_over_8ms_pct,accepted,seen
+random,48,38,39,20.0,31.5561,2,7,0,0.09,78.0,102.0,62.0,86.0,132.0,172.0,11.778,0,5.5819,0.86,11500,23916
+fixed,48,43,43,20.0,31.8957,2,3,0,0.0,70.0,70.0,70.0,70.0,140.0,140.0,11.708,0,3.2656,0.0,11382,25799

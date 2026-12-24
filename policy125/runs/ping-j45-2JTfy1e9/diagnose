@@ -1,0 +1,6 @@
+set -eu
+export BLADE=paper LABEL=primary GRID=wrist SUB=8 DAMP=$(cat primary-damp) LABSTEP=1 WHICH=3 J45=9
+for b in 0.8 1.0;do 
+ BAND=$b bash simenv diag45.py --native --seed 642100 --n 24 --cap 20 --model j9u64 --out "diag-b$b-wrist-trial-j9u64-642100-20" > "diag$b.log" 2>&1 & p+=("$!")
+done
+for i in "${p[@]}";do wait "$i";done

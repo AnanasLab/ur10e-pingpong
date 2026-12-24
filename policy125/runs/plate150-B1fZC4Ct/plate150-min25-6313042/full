@@ -1,0 +1,6 @@
+#!/bin/bash
+set -euo pipefail
+root="$PWD"; label="$1"
+cd ../plate150-flight-152493
+export PYTHONPATH="$PWD"
+nice -n 13 bash ../winterrun "$root/evaluate_full.py" "$root/$label" "${2:-944000}" "${3:-100}"

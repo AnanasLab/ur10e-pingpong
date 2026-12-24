@@ -1,0 +1,7 @@
+set -eu
+for key in jerk dr; do
+ GRID=smoothw bash gpu continuation.py "$key" > "$key-continue.log" 2>&1
+ bash series "${key}120" 642100 20 > "${key}120.lablog" 2>&1 & p+=("$!")
+ GRID=smoothw bash gpu holdout.py "${key}120" > "$key-hold.log" 2>&1
+done
+for i in "${p[@]}"; do wait "$i"; done

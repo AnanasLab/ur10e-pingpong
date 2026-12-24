@@ -1,0 +1,4 @@
+#!/bin/bash
+set -eu
+for b in 1.0 0.9 0.8; do BAND=$b GRID=wrist bash verify "$1" "$2" "$3" & p+=("$!"); done
+for i in "${p[@]}"; do wait "$i";done

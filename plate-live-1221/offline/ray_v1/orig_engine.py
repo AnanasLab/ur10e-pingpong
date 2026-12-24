@@ -1,0 +1,145 @@
+"""One serve, one RTDE stream after manual handover. No jaw commands."""
+import gc,time,json
+import numpy as np
+from collections import deque
+from contextlib import closing
+import rally_transport as executor
+from sorbonne.model import cameras
+from plate import Q, FACE, SHIFT, WIDTH, ctrl, rally_controller
+from player150 import Player,forward
+from fusion import Tracker,CAMS
+
+class Rally:
+    def __init__(self,source,neutral,mount):
+        self.source=source
+        self.controller=rally_controller(mount)
+        self.neutral=neutral
+        self.player=Player(neutral)
+        self.weights=dict(np.load('actor.npz'))
+        forward(np.zeros(314),self.weights)
+        self.track=Tracker()
+        self.history=deque(maxlen=80)
+        self.log=[];self.points=[];self.calls=0;self.t=0.
+        self.ready=False;self.reason='';self.next=0.
+        self.lastpacket=None;self.why=''
+        self.goal=neutral.copy()
+    def close(self):self.controller.close()
+    def preview(self,x):
+        guard=self.controller.guard
+        issue=guard.path(x,x)
+        if issue:
+            raise RuntimeError('Исходная поза · '+issue)
+        issue=guard.path(x,np.r_[self.neutral,x[6]])
+        if issue:raise RuntimeError('Выравнивание · '+issue)
+    def reset(self,x):
+        self.preview(x)
+        self.controller.reset(x)
+        self.start=x.copy()
+    def vision(self,x,t):
+        self.history.append((t,x.copy()))
+        updates=[]
+        for received,stamp,det in self.source.read(self.epoch+t):
+            self.lastpacket=received-self.epoch
+            ts=stamp-self.epoch-np.array([.070,.0673,.0805])
+            if min(ts)<0 or not np.isfinite(det).all():continue
+            arm=min(self.history,key=lambda a:abs(a[0]-ts[0]))[1]
+            CAMS[0]['T']=cameras(ctrl.poses(arm))['wrist']
+            hit=self.track.push(ts,det[:,4]<=0,det)
+            if hit is None:continue
+            at,p,down=hit
+            if not np.isfinite(p).all():continue
+            self.points.append([at,*p,down])
+            hit=(at,p-self.source.shift,down)
+            updates.append(dict(ball=hit))
+        return updates
+    def decide(self,x,dq):
+        c=self.controller;t=self.t-self.armed
+        messages=self.vision(x,t)
+        if t-self.lastpacket>.15:
+            self.reason='прервался поток камер';return
+        obs=dict(t=t,q=x[:6],dq=dq,ref=c.x[:6],dref=c.v[:6],updates=messages)
+        s=self.player.update(obs)
+        a=self.player
+        if s is None:return
+        if self.calls==0:
+            # One passive bounce near this plate, never a hand motion at release height.
+            first=a.frames[0][1]
+            if np.linalg.norm(first[:2],ord=np.inf)>.10 or abs(first[2])>.11:
+                self.reason='первый отскок вне пластины';return
+        if a.last[1][2]<-.098 or t>a.plan[3]+.19:
+            self.reason='мяч ушёл';return
+        if a.flight>10 or self.calls>=600:
+            self.reason='серия завершена';return
+        y=forward(s,self.weights)[:6]
+        if not np.isfinite(y).all():raise RuntimeError('Нет корректной команды')
+        self.goal=a.goal(y)
+        self.calls+=1
+    def control(self,r,age):
+        self.t=age
+        return None if self.reason else ()
+    def drive(self,x,dq,keys,*,deadline,publish):
+        c=self.controller
+        if not self.ready:
+            u=min(1.,self.t/1.2)
+            self.goal=self.neutral if u>=1 else self.start[:6]+(self.neutral-self.start[:6])*(u*u*(3-2*u))
+            if u>=1 and np.max(np.abs(x[:6]-self.neutral))<.002 and not np.any(c.v):
+                self.ready=True;self.armed=self.t;self.next=self.t
+                self.source.reset()
+                self.epoch=self.source.epoch
+                self.lastpacket=0.
+                print('ГОТОВ. Одна подача с 30 см по центру из-за границы зоны. Первый отскок пассивный.',flush=True)
+            elif self.t>4:
+                self.reason='не удалось выровнять ракетку'
+        if self.ready and self.t>=self.next-1.e-6:
+            self.next=max(self.next+1/60,self.t+.001)
+            self.decide(x,dq)
+        if self.reason:
+            c.brake('cancel')
+        else:
+            # Keep the next servo reference inside the URScript 0.05 rad
+            # vector tracking envelope, including the stand reaction time.
+            from copy import copy
+            proposal=copy(c)
+            proposal.step(np.r_[self.goal,x[6]])
+            ahead=proposal.x[:6]-x[:6]+ctrl.PROFILE.reaction_s*(proposal.v[:6]-dq)
+            # The encoder may still be catching up while the reference
+            # reverses. Compare TCP lead to a command at training speed
+            # over the servo lookahead plus the stand reaction interval.
+            J=ctrl.jac(ctrl.poses(x))[:3]
+            lead=J@(proposal.x[:6]-x[:6])
+            window=ctrl.PROFILE.reaction_s+executor.stock.LOOKAHEAD_S
+            if (np.linalg.norm(ahead)>.05 or
+                (np.linalg.norm(lead)>window*ctrl.PROFILE.tcp_speed and
+                 lead@(J@proposal.v[:6])>0)):
+                proposal=copy(c)
+                proposal.step(x)
+            c.commit(proposal.v,proposal.why)
+            if np.linalg.norm(c.x[:6]-x[:6])>.05:
+                raise RuntimeError('Отклонение от команды UR')
+        issue=c.braking_path(x,np.r_[dq,0.]) or c.guard.path(x,c.x)
+        if issue:raise RuntimeError('Winter · '+issue)
+        goal=c.x[:6].copy()
+        if not publish(goal,deadline=deadline):raise TimeoutError('Пропущен такт RTDE')
+        self.log.append([self.t,self.calls,self.player.flight,*x[:6],*dq,*goal,*self.goal])
+        self.why=c.why
+        if c.blocked:self.reason='Winter · '+c.why
+        return goal
+
+def rally(connect,pos,source,neutral,mount,path):
+    with closing(Rally(source,neutral,mount)) as run:
+        gc.collect();gc.disable()
+        end=None;peak=0.
+        def observe(r):
+            nonlocal peak
+            peak=max(peak,r['speed'])
+        try:
+            end=executor.session(connect,pos,run.control,lambda *a:None,observe=observe,planner=run)
+        finally:
+            gc.enable()
+            summary=dict(stopped=end is not None,reason=run.reason,peak_tcp=peak,
+                         decisions=run.calls,flights=run.player.flight)
+            np.savez(path/'rally.npz',steps=run.log,points=run.points,neutral=neutral)
+            (path/'summary.json').write_text(json.dumps(summary,ensure_ascii=False))
+            print(summary)
+        print('Остановка подтверждена UR. Захват остаётся зажатым.')
+

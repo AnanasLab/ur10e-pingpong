@@ -1,0 +1,290 @@
+{
+  "matched": {
+    "n": 400,
+    "contact": 400,
+    "activated": 400,
+    "early": 0,
+    "up": 400,
+    "moved_before_hit": 0,
+    "returns": 396,
+    "ge10": 234,
+    "stable": 70,
+    "stereo_margin": [
+      146.9,
+      158.3,
+      170.5
+    ],
+    "first_margin": [
+      37.3,
+      58.4,
+      78.4
+    ],
+    "third_margin": [
+      -0.7,
+      20.7,
+      43.5
+    ],
+    "enable_margin": [
+      -145.9,
+      -128.1,
+      -111.2
+    ],
+    "moving_margin": [
+      172.6,
+      219.1,
+      269.5
+    ]
+  },
+  "uncorrected": {
+    "n": 400,
+    "contact": 400,
+    "activated": 400,
+    "early": 0,
+    "up": 400,
+    "moved_before_hit": 0,
+    "returns": 291,
+    "ge10": 115,
+    "stable": 43,
+    "stereo_margin": [
+      146.3,
+      158.1,
+      171.1
+    ],
+    "first_margin": [
+      37.4,
+      58.1,
+      79.1
+    ],
+    "third_margin": [
+      -0.0,
+      20.4,
+      43.9
+    ],
+    "enable_margin": [
+      -145.5,
+      -127.6,
+      -111.6
+    ],
+    "moving_margin": [
+      172.9,
+      219.4,
+      272.1
+    ]
+  },
+  "old": {
+    "n": 400,
+    "contact": 400,
+    "activated": 400,
+    "early": 0,
+    "up": 400,
+    "moved_before_hit": 0,
+    "returns": 400,
+    "ge10": 389,
+    "stable": 331,
+    "stereo_margin": [
+      146.9,
+      158.3,
+      170.5
+    ],
+    "first_margin": [
+      37.3,
+      58.4,
+      78.4
+    ],
+    "third_margin": [
+      -0.7,
+      20.7,
+      43.5
+    ],
+    "enable_margin": [
+      -143.8,
+      -127.3,
+      -110.4
+    ],
+    "moving_margin": [
+      235.8,
+      294.7,
+      352.7
+    ]
+  },
+  "fixed-803": {
+    "n": 400,
+    "contact": 400,
+    "activated": 400,
+    "early": 0,
+    "up": 400,
+    "moved_before_hit": 0,
+    "returns": 399,
+    "ge10": 394,
+    "stable": 388,
+    "stereo_margin": [
+      146.9,
+      158.3,
+      170.5
+    ],
+    "first_margin": [
+      37.3,
+      58.4,
+      78.4
+    ],
+    "third_margin": [
+      -0.7,
+      20.7,
+      43.5
+    ],
+    "enable_margin": [
+      -144.2,
+      -127.5,
+      -111.0
+    ],
+    "moving_margin": [
+      229.6,
+      257.1,
+      289.7
+    ]
+  },
+  "fixed-743": {
+    "n": 400,
+    "contact": 400,
+    "activated": 400,
+    "early": 0,
+    "up": 400,
+    "moved_before_hit": 0,
+    "returns": 398,
+    "ge10": 357,
+    "stable": 0,
+    "stereo_margin": [
+      146.9,
+      158.3,
+      170.5
+    ],
+    "first_margin": [
+      37.3,
+      58.4,
+      78.4
+    ],
+    "third_margin": [
+      -0.7,
+      20.7,
+      43.5
+    ],
+    "enable_margin": [
+      -145.8,
+      -128.1,
+      -111.2
+    ],
+    "moving_margin": [
+      200.6,
+      227.6,
+      256.9
+    ]
+  },
+  "fixed-729": {
+    "n": 400,
+    "contact": 400,
+    "activated": 400,
+    "early": 0,
+    "up": 400,
+    "moved_before_hit": 0,
+    "returns": 397,
+    "ge10": 316,
+    "stable": 0,
+    "stereo_margin": [
+      146.9,
+      158.3,
+      170.5
+    ],
+    "first_margin": [
+      37.3,
+      58.4,
+      78.4
+    ],
+    "third_margin": [
+      -0.7,
+      20.7,
+      43.5
+    ],
+    "enable_margin": [
+      -145.8,
+      -128.1,
+      -111.4
+    ],
+    "moving_margin": [
+      194.2,
+      220.6,
+      249.8
+    ]
+  },
+  "fixed-692": {
+    "n": 400,
+    "contact": 400,
+    "activated": 400,
+    "early": 0,
+    "up": 400,
+    "moved_before_hit": 0,
+    "returns": 395,
+    "ge10": 14,
+    "stable": 0,
+    "stereo_margin": [
+      146.9,
+      158.3,
+      170.5
+    ],
+    "first_margin": [
+      37.3,
+      58.4,
+      78.4
+    ],
+    "third_margin": [
+      -0.7,
+      20.7,
+      43.5
+    ],
+    "enable_margin": [
+      -146.5,
+      -128.4,
+      -111.4
+    ],
+    "moving_margin": [
+      173.3,
+      200.5,
+      230.9
+    ]
+  },
+  "fixed-588": {
+    "n": 400,
+    "contact": 400,
+    "activated": 400,
+    "early": 0,
+    "up": 400,
+    "moved_before_hit": 0,
+    "returns": 388,
+    "ge10": 0,
+    "stable": 0,
+    "stereo_margin": [
+      146.9,
+      158.3,
+      170.5
+    ],
+    "first_margin": [
+      37.3,
+      58.4,
+      78.4
+    ],
+    "third_margin": [
+      -0.7,
+      20.7,
+      43.5
+    ],
+    "enable_margin": [
+      -147.1,
+      -129.1,
+      -112.2
+    ],
+    "moving_margin": [
+      106.1,
+      132.6,
+      161.4
+    ]
+  }
+}

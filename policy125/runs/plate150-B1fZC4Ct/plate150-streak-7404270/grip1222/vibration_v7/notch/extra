@@ -1,0 +1,6 @@
+set -e
+until grep -q '^DONE' log2; do sleep 3; done
+sed -e 's/for alt in \[0,1\]/for alt in [0]/' -e 's/\[80,90,100,120\],\[100,80,60\]/[70,73,75,77,80,83],[100]/' -e 's/for freq,width in .*/for freq,width in [(0,0),(6.15,.5),(6.15,1),(6.15,1.5),(6.15,2),(6.15,2.25),(6,2),(5.9,2.25)]:/' sweep.py > fine.py
+bash gpu vib7-fine bash mps python -u fine.py
+~/sorbonne-sim/.venv/bin/python report.py
+echo DONE

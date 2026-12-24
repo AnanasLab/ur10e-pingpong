@@ -1,0 +1,42 @@
+{
+  "out": "run",
+  "n": 49152,
+  "mini": 98304,
+  "lr": 0.00015,
+  "tests": 4096,
+  "validate": 180,
+  "every": 60,
+  "stress": 900,
+  "seed": 731,
+  "seconds": 21600,
+  "deadline": 1797242174,
+  "reserve": 22,
+  "start": 1797220574,
+  "arch": "tiny",
+  "seed_weights": "more-best.npz",
+  "device": "NVIDIA GeForce RTX 5090",
+  "optimizer": "Adam fused, cosine decay",
+  "epochs": 4,
+  "horizon": 64,
+  "action_sigma": 0.35,
+  "gamma": 0.997,
+  "gae": 0.97,
+  "training_mode": "simulated three cameras 60 Hz, no RGB",
+  "acceleration": [
+    4.5,
+    6.0
+  ],
+  "st_rise": 3.2,
+  "st_cap": 0.37,
+  "st_slope": 0.8,
+  "restitution": [
+    0.75,
+    0.98
+  ],
+  "friction": [
+    0.2,
+    0.55
+  ],
+  "torch": "2.8.0a0+5228986c39.nv25.05",
+  "cuda": "12.9"
+}

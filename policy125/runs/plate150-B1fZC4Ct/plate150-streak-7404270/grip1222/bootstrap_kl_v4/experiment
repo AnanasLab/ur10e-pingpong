@@ -1,0 +1,9 @@
+set -eu
+bash gpu bootkl-build nvcc -O3 -arch=sm_120 --shared -Xcompiler -fPIC sim.cu -o sim.so
+bash gpu bootkl-probe bash mps python -u probe4.py
+bash gpu bootkl-train bash mps python -u train_cuda.py 8192 96 16384 $(($(date +%s)+600)) > train.log 2>&1
+bash gpu bootkl-eval-build nvcc -O3 -arch=sm_120 --shared -Xcompiler -fPIC measure.cu -o measure.so
+bash gpu bootkl-eval bash mps python -u measure.py start best final > eval.log 2>&1
+bash gpu bootkl-xy-build nvcc -O3 -arch=sm_120 --shared -Xcompiler -fPIC first_xy.cu -o first_xy.so
+bash gpu bootkl-xy bash mps python -u first_xy.py start best final > xy.log 2>&1
+echo DONE

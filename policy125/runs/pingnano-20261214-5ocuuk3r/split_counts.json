@@ -1,0 +1,17 @@
+{
+  "train": {
+    "full": 1969,
+    "partial": 114,
+    "out": 414
+  },
+  "val": {
+    "full": 233,
+    "partial": 13,
+    "out": 42
+  },
+  "test": {
+    "full": 598,
+    "partial": 44,
+    "out": 96
+  }
+}

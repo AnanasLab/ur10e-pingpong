@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$HOME/sorbonne-sim/policy125"
+seconds=${1:-90}
+[[ $# -le 1 && $seconds =~ ^[1-9][0-9]?$ ]] || { echo 'Укажи время от 1 до 99 секунд.'; exit 2; }
+src=runs/shadow-paddle-1758a
+exec 8>runs/ping-shadow.lock
+flock -n 8 || { echo 'Проверка уже запущена'; exit 1; }
+work=$(mktemp -d runs/ping-shadow.XXXXXXXX)
+echo "ТОЛЬКО КАМЕРЫ И РАСЧЁТ. КОМАНД ДВИЖЕНИЯ НЕТ. Журнал $PWD/$work/shadow.jsonl"
+cp "$src"/{arm.json,arm.py,best.npz,camera.py,entry_gate.py,fast.py,feed.py,grip.py,launch.sh,pose.py,shadow.py,stroke.py,trackgpu.sh,train.py,views.json,vision.pt,vision.py} "$work/"
+cd "$work"
+mkdir cache
+echo 'f13be6f5bd09272a5fda34a4dc278b69e26bbc458d26e2c3aa92a6a6f5a70034  best.npz' | sha256sum -c -
+exec bash launch.sh "$seconds"

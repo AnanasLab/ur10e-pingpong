@@ -1,0 +1,78 @@
+{
+  "out": "run",
+  "n": 49152,
+  "mini": 98304,
+  "lr": 2.5e-05,
+  "tests": 8192,
+  "validate": 30,
+  "every": 20,
+  "stress": 450,
+  "seed": 778204,
+  "seconds": 165,
+  "deadline": 1797257772,
+  "reserve": 33,
+  "start": 1797257607,
+  "arch": "tiny",
+  "seed_weights": "initial.npz",
+  "parent_update": 259,
+  "launch": "up",
+  "height_m": [
+    0.44,
+    0.5
+  ],
+  "nominal": 0.78,
+  "quantiles": [
+    [
+      0,
+      0.58
+    ],
+    [
+      0.1,
+      0.65
+    ],
+    [
+      0.25,
+      0.7
+    ],
+    [
+      0.75,
+      0.75
+    ],
+    [
+      0.9,
+      0.8
+    ],
+    [
+      1,
+      0.9
+    ]
+  ],
+  "device": "NVIDIA GeForce RTX 5090",
+  "grasp": "15% nominal, 10% shift only, 75% shift and tilt U(0,5 deg); handle centre translation uniform ball radius 5mm",
+  "optimizer": "Adam fused, cosine decay",
+  "epochs": 4,
+  "horizon": 64,
+  "action_sigma": 0.35,
+  "gamma": 0.997,
+  "gae": 0.97,
+  "training_mode": "simulated three cameras 60 Hz, no RGB",
+  "acceleration": [
+    6.75,
+    9.0
+  ],
+  "tcp_cap": 0.6,
+  "joint_speed": 1.125,
+  "st_rise": 4.800000000000001,
+  "st_cap": 0.5549999999999999,
+  "st_slope": 1.2000000000000002,
+  "restitution": [
+    0.58,
+    0.9
+  ],
+  "friction": [
+    0.2,
+    0.55
+  ],
+  "torch": "2.8.0a0+5228986c39.nv25.05",
+  "cuda": "12.9"
+}

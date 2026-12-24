@@ -1,0 +1,14 @@
+from pathlib import Path
+p=Path('sim.py')
+s=p.read_text()
+s=s[:s.index(' weights=')]+""" weights={'final':dict(np.load(root/'rgb_v8/v8.npz'))}
+"""+s[s.index(' def run('):]
+s=s.replace(' ms=80',' ms=90').replace('(17.033,.693,.145)','(17.033-.223*10/45,.693+.389*10/45,.145-.382*10/45)')
+s=s.replace('  hist=[','''  b0=1/(1+np.tan(np.pi/125))
+  b1=-2*b0*np.cos(2*np.pi*6.15/125)
+  z1=np.zeros(6);z2=z1.copy()
+  hist=[''').replace('ref=ref+.008*rv;hist.append(ref.copy())','''ref=ref+.008*rv
+   u=ref-q0; y=b0*u+z1
+   z1=b1*(u-y)+z2;z2=b0*u-(2*b0-1)*y
+   hist.append(q0+y)''')
+p.write_text(s)

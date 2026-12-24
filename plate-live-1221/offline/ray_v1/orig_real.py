@@ -1,0 +1,102 @@
+"""Operator-run Plate150. Uses readback only on the gripper."""
+from pathlib import Path
+import numpy as np
+import cv2 as cv
+import sys,time,signal,termios
+from scipy.spatial.transform import Rotation
+from scipy.optimize import least_squares
+from backends.stand.jog import stand
+from backends.stand.servo import GAPS
+from plate import ctrl,FACE,SHIFT,WIDTH,Q,attach
+from align import estimate,tilt
+from projection import CAMS
+from sorbonne.model import cameras as pose_camera
+from camera import cameras,sample
+from approach import approach
+from engine import rally, Rally
+from backends.stand.jog.motion import feedback
+from contextlib import closing
+
+def tool(q):return ctrl.poses(np.r_[q,ctrl.target(Q,WIDTH)[6]])['tool0']
+def solve(q,mount):
+    off,R=mount
+    def objective(a):
+        T=tool(a)
+        return np.r_[T[:3,3]+T[:3,:3]@off-FACE-SHIFT,
+                     .4*(T[:3,:3]@R[:,2]-[0,0,1]),.04*(a-q)]
+    return least_squares(objective,q).x
+
+def locate(source,q,path):
+    CAMS[0]['T']=pose_camera(ctrl.poses(np.r_[q,ctrl.target(Q,WIDTH)[6]]))['wrist']
+    T=tool(q)
+    offset,basis=attach(Q,FACE,np.eye(3))
+    expected=T[:3,3]+T[:3,:3]@offset
+    orientation=T[:3,:3]@basis
+    estimates=[];last=0.
+    until=time.monotonic()+2.
+    while time.monotonic()<until and len(estimates)<7:
+        time.sleep(.025)
+        s=sample(source.maps)
+        if s is None or min(s[0])<=last or time.monotonic()-min(s[0])>.15:continue
+        last=max(s[0])
+        imgs=s[1]
+        if not estimates:
+            for j,img in enumerate(imgs):cv.imwrite(str(path/f'grip{j}.png'),img[:,:,::-1])
+        e=estimate(imgs,expected,orientation)
+        if e is not None:
+            x,R,views,err=e
+            estimates.append((x,R,err))
+    if not estimates:raise RuntimeError('Камеры не нашли кромки алюминия. Кадры в журнале.')
+    x=np.median([e[0] for e in estimates],axis=0)
+    R=Rotation.from_matrix([e[1] for e in estimates]).mean().as_matrix()
+    print('Пластина, смещение, мм',np.round((x-expected)*1000,1),'наклон, °',round(tilt(R),2))
+    mount=attach(q,x,R)
+    np.savez(path/'mount.npz',q=q,x=x,R=R)
+    # Reject unrelated rectangles. During training the handle starts within 20 mm
+    # per axis, with 3 degrees rotation per axis, before closure.
+    if np.linalg.norm(x-expected)>.05 or tilt(orientation.T@R)>10:
+        raise RuntimeError('Контур вне диапазона установки ракетки. Кадры в журнале.')
+    return solve(Q,mount),mount
+
+def main():
+    if sys.argv[1:]!=['--real'] or not sys.stdin.isatty():
+        raise SystemExit('Нужны терминал и --real')
+    def cancel(*args):raise KeyboardInterrupt
+    for sig in (signal.SIGHUP,signal.SIGTERM):signal.signal(sig,cancel)
+    cv.setNumThreads(1)
+    path=Path('logs')/('real-'+str(time.time_ns()))
+    path.mkdir()
+    print('Журнал',path.resolve())
+    with stand.exclusive():
+        print('Запускаю YOLO и три камеры. Проверяю захват.')
+        with cameras(path) as source:
+            pos,row=stand.opening()
+            if .030<GAPS[pos]<.050:
+                print('Повтор с зажатой ракеткой. Проверь крепление. Подвод пропущен.')
+            elif GAPS[pos]>.050:
+                termios.tcflush(sys.stdin.fileno(),termios.TCIFLUSH)
+                if input('Пустой захват и свободная зона — GO для подвода, иначе Enter для отмены > ').strip()!='GO':return
+                pos,row=stand.opening()
+                if GAPS[pos]<=.050:raise RuntimeError('Изменилось раскрытие захвата')
+                approach(stand.connect,pos,row['q'],path)
+                print('Рука остановлена. Закрепи ракетку алюминием вверх штатными кнопками на пульте.')
+            else:
+                raise RuntimeError('Нет места для рукоятки. Раскрой пустой захват.')
+            print('Убери руки, выйди за ограждение, верни Remote. Оставь пластину пустой.')
+            termios.tcflush(sys.stdin.fileno(),termios.TCIFLUSH)
+            if input('Enter — выравнивание и запуск, любой текст — отмена > '):return
+            pos,row=stand.opening()
+            print('Раскрытие, мм',round(GAPS[pos]*1000,1))
+            if not .030<GAPS[pos]<.050:
+                raise RuntimeError('Ожидается зажатая рукоятка 40 мм. Проверь крепление.')
+            neutral,mount=locate(source,row['q'],path)
+            with closing(Rally(source,neutral,mount)) as preview:
+                preview.preview(feedback(row['q'],pos))
+            print('Выравниваю. Дождись сообщения ГОТОВ.')
+            rally(stand.connect,pos,source,neutral,mount,path)
+if __name__=='__main__':
+    try:main()
+    except BlockingIOError:sys.exit('Стенд занят. Освободи Winter Desk.')
+    except (KeyboardInterrupt,EOFError):sys.exit('Прервано. Проверь остановку на пульте.')
+    except Exception as e:sys.exit(f'Выход · {e}. Проверь состояние UR на пульте.')
+

@@ -1,0 +1,10 @@
+set -eu
+export BLADE=paper LABEL=primary GRID=short SUB=8 DAMP=$(cat primary-damp) LABSTEP=1
+trial() {
+  bash simenv rally.py --native --seed 515814 --n 24 --cap 100 --dynamics --out "$1" > "$1.log" 2>&1
+}
+GRID=ablate WHICH=0 trial gain &
+WHICH=3 BAND=.8 trial slow &
+WHICH=3 BAND=.8 LEAD=.135 trial slow135 &
+WHICH=3 BAND=.8 LEAD=.155 trial slow155 &
+wait

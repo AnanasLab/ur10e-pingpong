@@ -1,0 +1,7 @@
+set -eu
+for m in both80 both120 both160;do
+  for _ in {1..120}; do test -f "$m.npz" && break; sleep 2;done
+  test -f "$m.npz"
+  bash series "$m" 642100 20 > "$m.lablog" 2>&1 & p+=("$!")
+done
+for i in "${p[@]}";do wait "$i";done

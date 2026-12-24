@@ -1,0 +1,4 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+exec nice -n 7 bash ppo_docker "$1" train150.py . 21600 12 >console.log 2>&1

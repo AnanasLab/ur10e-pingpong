@@ -1,0 +1,170 @@
+{
+  "0": {
+    "ticks": 796,
+    "blocked": 0,
+    "why": {},
+    "pinched": 796,
+    "contacts": 18
+  },
+  "1": {
+    "ticks": 960,
+    "blocked": 0,
+    "why": {},
+    "pinched": 960,
+    "contacts": 21
+  },
+  "2": {
+    "ticks": 850,
+    "blocked": 0,
+    "why": {},
+    "pinched": 850,
+    "contacts": 19
+  },
+  "3": {
+    "ticks": 682,
+    "blocked": 0,
+    "why": {},
+    "pinched": 682,
+    "contacts": 16
+  },
+  "4": {
+    "ticks": 1006,
+    "blocked": 0,
+    "why": {},
+    "pinched": 1006,
+    "contacts": 22
+  },
+  "5": {
+    "ticks": 962,
+    "blocked": 0,
+    "why": {},
+    "pinched": 962,
+    "contacts": 21
+  },
+  "6": {
+    "ticks": 836,
+    "blocked": 0,
+    "why": {},
+    "pinched": 836,
+    "contacts": 19
+  },
+  "7": {
+    "ticks": 742,
+    "blocked": 0,
+    "why": {},
+    "pinched": 742,
+    "contacts": 17
+  },
+  "8": {
+    "ticks": 906,
+    "blocked": 0,
+    "why": {},
+    "pinched": 906,
+    "contacts": 20
+  },
+  "9": {
+    "ticks": 742,
+    "blocked": 0,
+    "why": {},
+    "pinched": 742,
+    "contacts": 17
+  },
+  "10": {
+    "ticks": 800,
+    "blocked": 0,
+    "why": {},
+    "pinched": 800,
+    "contacts": 18
+  },
+  "11": {
+    "ticks": 746,
+    "blocked": 0,
+    "why": {},
+    "pinched": 746,
+    "contacts": 17
+  },
+  "12": {
+    "ticks": 1016,
+    "blocked": 0,
+    "why": {},
+    "pinched": 1016,
+    "contacts": 22
+  },
+  "13": {
+    "ticks": 808,
+    "blocked": 0,
+    "why": {},
+    "pinched": 808,
+    "contacts": 18
+  },
+  "14": {
+    "ticks": 650,
+    "blocked": 0,
+    "why": {},
+    "pinched": 650,
+    "contacts": 15
+  },
+  "15": {
+    "ticks": 908,
+    "blocked": 0,
+    "why": {},
+    "pinched": 908,
+    "contacts": 20
+  },
+  "16": {
+    "ticks": 752,
+    "blocked": 0,
+    "why": {},
+    "pinched": 752,
+    "contacts": 17
+  },
+  "17": {
+    "ticks": 714,
+    "blocked": 0,
+    "why": {},
+    "pinched": 714,
+    "contacts": 16
+  },
+  "18": {
+    "ticks": 764,
+    "blocked": 0,
+    "why": {},
+    "pinched": 764,
+    "contacts": 17
+  },
+  "19": {
+    "ticks": 860,
+    "blocked": 0,
+    "why": {},
+    "pinched": 860,
+    "contacts": 19
+  },
+  "20": {
+    "ticks": 814,
+    "blocked": 0,
+    "why": {},
+    "pinched": 814,
+    "contacts": 18
+  },
+  "21": {
+    "ticks": 894,
+    "blocked": 0,
+    "why": {},
+    "pinched": 894,
+    "contacts": 20
+  },
+  "22": {
+    "ticks": 764,
+    "blocked": 0,
+    "why": {},
+    "pinched": 764,
+    "contacts": 17
+  },
+  "23": {
+    "ticks": 816,
+    "blocked": 0,
+    "why": {},
+    "pinched": 816,
+    "contacts": 18
+  }
+}

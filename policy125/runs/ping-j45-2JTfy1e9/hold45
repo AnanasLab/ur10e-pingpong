@@ -1,0 +1,8 @@
+set -eu
+export GRID=smoothw
+bash gpu eval45.py old6 old9 > old.holdlog 2>&1
+for tag in j9u64 j6u64 j12u64; do
+ for tick in {1..300};do test -e "$tag.npz" && break; sleep 2;done
+ test -e "$tag.npz"
+ bash gpu eval45.py "$tag" > "$tag.holdlog" 2>&1
+done

@@ -1,0 +1,4 @@
+#!/bin/bash
+set -eu
+root=$HOME/sorbonne-sim
+exec docker run --rm --init --network none --user "$(id -u):$(id -g)" -v "$PWD:/work" -w /work -e PYTHONDONTWRITEBYTECODE=1 -e OPENBLAS_NUM_THREADS=1 -e OMP_NUM_THREADS=1 -e MUJOCO_GL=disable -v "$root/.venv/lib/python3.12/site-packages:/labdeps:ro" -e BLADE -e LABEL -e GRID -e STORE -e SUB -e DAMP -e BAND -e LAST_ONLY -e LEAD --entrypoint python real2sim/geometry:sm120 -B -u -c 'import sys,runpy;sys.path.append("/labdeps");sys.argv=sys.argv[1:];runpy.run_path(sys.argv[0],run_name="__main__")' "$@"

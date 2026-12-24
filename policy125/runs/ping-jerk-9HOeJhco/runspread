@@ -1,0 +1,7 @@
+set -eu
+for m in hfirm32 ctrl120 both120 jerk120 dr120;do
+  for _ in {1..300};do test -e "$m.npz" && break; sleep 2;done
+  test -e "$m.npz"
+  bash spread "$m" & p+=("$!")
+done
+for i in "${p[@]}";do wait "$i";done

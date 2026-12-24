@@ -1,0 +1,55 @@
+{
+  "environment": "Sorbonne Lab simulation",
+  "model": "j9u64.npz",
+  "profile": "wrist",
+  "which": 3,
+  "training_grid": "smoothw",
+  "action_dim": 6,
+  "height_bonus": 1.5,
+  "penalty_weight": 0.016,
+  "scales": {
+    "force_N": 15,
+    "moment_Nm": 12,
+    "acceleration_m_s2": 3,
+    "jerk_m_s3": 50
+  },
+  "basis": "base_link",
+  "reference": "rest",
+  "dt": 0.008,
+  "controller": "lab3",
+  "blade": "paper",
+  "substeps": 8,
+  "lead_s": 0.115,
+  "wrist_coupling_rad_per_m": 1.25,
+  "pivot_m": 0.025,
+  "gain": 1.3,
+  "initial_policy": "both120.npz",
+  "jerk_weight": 0.016,
+  "drives": {
+    "calibration": {
+      "wn": 17.08323717148665,
+      "zeta": 0.6946263358641391,
+      "delay_steps": 0.16004415404212669
+    },
+    "sample": "servo_branch.py:Response.sample",
+    "dt": 0.002
+  },
+  "sha256": "744a6426854d2ee5c2ce54926aaf56d7ee167a974a73dc5b9f6c05bb4167995b",
+  "contact_damp": 74.06,
+  "simulation_only": true,
+  "joint_acc_rad_s2": [
+    6,
+    6,
+    6,
+    9,
+    9,
+    6
+  ],
+  "env": {
+    "J45": "9",
+    "GRID": "wrist",
+    "WHICH": "3"
+  },
+  "updates": 64,
+  "seed": 345310
+}

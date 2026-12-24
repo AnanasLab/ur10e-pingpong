@@ -1,0 +1,7 @@
+set -eu
+bash gpu vib7-build bash -c 'for f in sim measure; do nvcc -O3 -arch=sm_120 --shared -Xcompiler -fPIC "$f.cu" -o "$f.so" || exit 1; done'
+bash gpu vib7-probe bash mps python -u probe4.py
+bash gpu vib7-base bash mps python -u measure.py start >base.log 2>&1
+bash gpu vib7-train bash mps python -u train_cuda.py 8192 96 16384 $(($(date +%s)+1800)) >train.log 2>&1
+bash gpu vib7-eval bash mps python -u measure.py best final v5 >eval.log 2>&1
+echo DONE

@@ -1,0 +1,5 @@
+set -eu
+g++ -O3 -march=native -ffp-contract=fast -shared -fPIC bench.cpp -o bench.so
+for v in 32 48 64 80;do python -u drive_eval.py snapshot $v 1000 >db$v.log & done
+python -u drive_eval.py start 32 1000 >dbstart.log &
+wait

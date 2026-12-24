@@ -1,0 +1,112 @@
+{
+  "weights": "final.npz",
+  "hash": "577a4abd872c4abbf8a26cf3a5c8b1d0d329372b93a1f3b98d3245b4caba0c85",
+  "seed": 394779,
+  "starts_hash": "207961e374ee967fadc17fb2fb4dc121f69c92ea88ca9fbdb9cbe88970a4e77c",
+  "total": {
+    "n": 2048,
+    "ten": 1119,
+    "stable": 961,
+    "alive": [
+      1078,
+      1040,
+      1024
+    ],
+    "mean_returns": 64.5830078125,
+    "median_returns": 115.0,
+    "mean_in_band": 59.9892578125
+  },
+  "by_group": {
+    "nominal": {
+      "n": 282,
+      "ten": 276,
+      "stable": 235,
+      "alive": [
+        272,
+        260,
+        258
+      ],
+      "mean_returns": 117.71985626220703,
+      "median_returns": 124.0,
+      "mean_in_band": 106.85460662841797
+    },
+    "shift": {
+      "n": 230,
+      "ten": 227,
+      "stable": 194,
+      "alive": [
+        223,
+        215,
+        211
+      ],
+      "mean_returns": 118.56521606445312,
+      "median_returns": 124.0,
+      "mean_in_band": 108.93478393554688
+    },
+    "0-1": {
+      "n": 293,
+      "ten": 279,
+      "stable": 248,
+      "alive": [
+        275,
+        274,
+        270
+      ],
+      "mean_returns": 117.12286376953125,
+      "median_returns": 123.0,
+      "mean_in_band": 110.30375671386719
+    },
+    "1-2": {
+      "n": 300,
+      "ten": 223,
+      "stable": 184,
+      "alive": [
+        211,
+        202,
+        199
+      ],
+      "mean_returns": 85.76333618164062,
+      "median_returns": 122.0,
+      "mean_in_band": 81.14666748046875
+    },
+    "2-3": {
+      "n": 315,
+      "ten": 106,
+      "stable": 93,
+      "alive": [
+        91,
+        84,
+        82
+      ],
+      "mean_returns": 34.52381134033203,
+      "median_returns": 1.0,
+      "mean_in_band": 32.587303161621094
+    },
+    "3-4": {
+      "n": 316,
+      "ten": 8,
+      "stable": 7,
+      "alive": [
+        6,
+        5,
+        4
+      ],
+      "mean_returns": 2.6392405033111572,
+      "median_returns": 0.0,
+      "mean_in_band": 2.2753164768218994
+    },
+    "4-5": {
+      "n": 312,
+      "ten": 0,
+      "stable": 0,
+      "alive": [
+        0,
+        0,
+        0
+      ],
+      "mean_returns": 0.14102564752101898,
+      "median_returns": 0.0,
+      "mean_in_band": 0.07371795177459717
+    }
+  }
+}

@@ -1,0 +1,12 @@
+#!/bin/bash
+set -eu
+export BLADE=paper LABEL=primary GRID="$1" SUB=8 DAMP=$(cat primary-damp) LABSTEP=1 WHICH=3 LIVE="rgb-$1-$2-$3" STORE=yes
+bash lab rgb_server.py "$LIVE" > "$LIVE.render" 2>&1 &
+server=$!
+for tick in $(seq 1 400); do
+ if test -S "rgb-$LIVE.sock"; then break; fi
+ if ! kill -0 "$server" 2>/dev/null; then tail "$LIVE.render";exit 1;fi
+ sleep .1
+done
+bash rgb_sim rally.py --native --seed "$3" --n 24 --cap 10 --model "$2" --out "$LIVE" > "$LIVE.log" 2>&1 || { tail -12 "$LIVE.log";exit 1; }
+wait "$server";tail -1 "$LIVE.log"

@@ -1,0 +1,11 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+export BLADE=paper LABEL=primary GRID=short SUB=8 DAMP=$(cat primary-damp) LABSTEP=1
+for i in 0 1 3; do
+  ( export WHICH=$i
+    if [ "$i" = 3 ]; then export STORE=yes;fi
+    bash simenv rally.py --native --seed 515814 --n 24 --cap 100 --dynamics --out "lab$i" > "lab$i.log" 2>&1
+  ) &
+done
+wait

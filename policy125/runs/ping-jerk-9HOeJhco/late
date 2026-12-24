@@ -1,0 +1,5 @@
+set -eu
+export BLADE=paper LABEL=primary GRID=wrist SUB=8 DAMP=$(cat primary-damp) LABSTEP=1 WHICH=3 BAND=0.8
+out="late-$1"
+bash simenv late_drop.py --native --seed 642100 --n 24 --cap 30 --model "$1" --out "$out" > "$out.log" 2>&1 || { tail "$out.log";exit 1; }
+tail -1 "$out.log"

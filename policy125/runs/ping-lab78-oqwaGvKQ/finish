@@ -1,0 +1,12 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+run=$1
+GRID=short bash sim audit.py "$run"
+bash lab impulse.py "$run"
+bash lab metrics.py
+bash make_video "$run"
+cat "$run.mp4" | ffmpeg -v error -xerror -i pipe:0 -f null -
+sha256sum "$run".{mp4,json,npz} "$run"-{lab.json,trace.npz,audit.json,detections.csv} > "$run"-sha256.txt
+sha256sum -c "$run"-sha256.txt
+echo READY

@@ -1,0 +1,7 @@
+set -eu
+until grep -q finished ../free/train.log && ! docker inspect v8-free >/dev/null 2>&1;do sleep 15;done
+cp final.npz v7.npz
+for k in free;do for p in best final;do cp ../$k/$p.npz ${k}_$p.npz;done;done
+bash gpu v8-eval bash mps python -u test.py v7 free_final free_best
+~/sorbonne-sim/.venv/bin/python compare.py free_final free_best
+echo DONE

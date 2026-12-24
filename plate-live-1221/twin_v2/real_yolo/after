@@ -1,0 +1,12 @@
+set -eu
+cd ~/sorbonne-sim/plate-live-1221
+d=twin_v2/real_yolo
+until grep -aq 'FIT_OK' $d/fit2.log;do
+ if [ "$(date +%s)" -gt "$(($(cat $d/deadline)+20))" ];then break;fi
+ sleep 5
+done
+sha256sum $d/runs/contact/weights/best.pt
+bash $d/infer >$d/infer.log 2>&1
+bash launch $d/eval_test.py final >$d/test.log 2>&1
+bash launch $d/score.py final >$d/result.log 2>&1
+echo DONE

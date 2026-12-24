@@ -1,0 +1,217 @@
+[
+  {
+    "mode": "half",
+    "hz": 12000,
+    "rate": 12.7,
+    "hits": [
+      {
+        "n": 60,
+        "different": 0,
+        "dt_ms": [
+          0.109,
+          0.146
+        ],
+        "previous_height_mm": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "n": 33,
+        "different": 0,
+        "dt_ms": [
+          2.063,
+          4.879
+        ],
+        "previous_height_mm": [
+          2.45,
+          6.031
+        ]
+      },
+      {
+        "n": 8,
+        "different": 0,
+        "dt_ms": [
+          4.552,
+          7.428
+        ],
+        "previous_height_mm": [
+          1.683,
+          4.171
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "half",
+    "hz": 16000,
+    "rate": 11.79,
+    "hits": [
+      {
+        "n": 60,
+        "different": 0,
+        "dt_ms": [
+          0.073,
+          0.104
+        ],
+        "previous_height_mm": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "n": 33,
+        "different": 0,
+        "dt_ms": [
+          1.635,
+          3.575
+        ],
+        "previous_height_mm": [
+          1.736,
+          4.362
+        ]
+      },
+      {
+        "n": 8,
+        "different": 0,
+        "dt_ms": [
+          2.734,
+          5.598
+        ],
+        "previous_height_mm": [
+          0.888,
+          2.56
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "half",
+    "hz": 24000,
+    "rate": 10.23,
+    "hits": [
+      {
+        "n": 60,
+        "different": 0,
+        "dt_ms": [
+          0.047,
+          0.063
+        ],
+        "previous_height_mm": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "n": 33,
+        "different": 0,
+        "dt_ms": [
+          0.958,
+          2.233
+        ],
+        "previous_height_mm": [
+          1.148,
+          2.743
+        ]
+      },
+      {
+        "n": 8,
+        "different": 0,
+        "dt_ms": [
+          2.208,
+          3.081
+        ],
+        "previous_height_mm": [
+          1.099,
+          1.91
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "half",
+    "hz": 96000,
+    "rate": 4.62,
+    "hits": [
+      {
+        "n": 60,
+        "different": 0,
+        "dt_ms": [
+          0.0,
+          0.0
+        ],
+        "previous_height_mm": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "n": 33,
+        "different": 0,
+        "dt_ms": [
+          0.0,
+          0.0
+        ],
+        "previous_height_mm": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "n": 8,
+        "different": 0,
+        "dt_ms": [
+          0.0,
+          0.0
+        ],
+        "previous_height_mm": [
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  {
+    "mode": "narrow",
+    "hz": 24000,
+    "rate": 11.05,
+    "hits": [
+      {
+        "n": 60,
+        "different": 0,
+        "dt_ms": [
+          0.042,
+          0.063
+        ],
+        "previous_height_mm": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "n": 33,
+        "different": 0,
+        "dt_ms": [
+          0.958,
+          2.285
+        ],
+        "previous_height_mm": [
+          1.118,
+          2.866
+        ]
+      },
+      {
+        "n": 8,
+        "different": 0,
+        "dt_ms": [
+          2.563,
+          4.017
+        ],
+        "previous_height_mm": [
+          1.291,
+          2.175
+        ]
+      }
+    ]
+  }
+]

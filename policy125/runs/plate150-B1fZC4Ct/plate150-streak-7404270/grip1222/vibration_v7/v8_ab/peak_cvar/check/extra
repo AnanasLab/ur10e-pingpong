@@ -1,0 +1,5 @@
+set -eu
+until grep -q '^DONE' result.log;do sleep 5;done
+cp ../step*.npz .
+bash gpu cvsteps bash mps python -u test.py 100 $(ls step*.npz|sed 's/\.npz$//')
+~/sorbonne-sim/.venv/bin/python metrics.py

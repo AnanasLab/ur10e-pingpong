@@ -1,0 +1,8 @@
+set -eu
+bash gpu mix5100-build nvcc -O3 -arch=sm_120 --shared -Xcompiler -fPIC sim.cu -o sim.so
+bash gpu mix5100-train bash mps python -u train_cuda.py 8192 96 16384 $(($(date +%s)+600)) > train.log 2>&1
+bash gpu mix5100-eval-build nvcc -O3 -arch=sm_120 --shared -Xcompiler -fPIC measure.cu -o measure.so
+bash gpu mix5100-eval bash mps python -u measure.py start best final > eval.log 2>&1
+bash gpu mix5100-xy-build nvcc -O3 -arch=sm_120 --shared -Xcompiler -fPIC first_xy.cu -o first_xy.so
+bash gpu mix5100-xy bash mps python -u first_xy.py start best final > xy.log 2>&1
+echo DONE

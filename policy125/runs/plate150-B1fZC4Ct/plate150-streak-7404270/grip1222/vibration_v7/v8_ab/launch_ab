@@ -1,0 +1,15 @@
+set -eu
+bash gpu v8build nvcc -O3 -arch=sm_120 --shared -Xcompiler -fPIC sim.cu -o sim.so
+echo 0 >beta
+bash gpu v8probe bash mps python -u probe4.py
+for k in free;do
+ mkdir "$k"
+ cp *.py *.so *.npz *.npy *.json *.pt gpu mps "$k/"
+ (cd "$k"
+ if [ "$k" = free ];then echo 0 > beta;else echo 0.1 >beta;fi
+ date -u
+ bash gpu v8-$k bash mps python -u train_cuda.py 8192 96 16384 $(($(date +%s)+23400)) >train.log 2>&1
+ tail -1 train.log
+ date -u)
+done
+echo DONE

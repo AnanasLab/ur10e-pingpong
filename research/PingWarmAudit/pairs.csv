@@ -1,0 +1,5 @@
+variant,failures_2000,recovered,new_losses,affected_starts_of_400
+nom,45,0,0,24
+diff,22,32,9,10
+vzero,19,40,14,11
+both,12,44,11,9

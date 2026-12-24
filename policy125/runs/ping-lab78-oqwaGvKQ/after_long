@@ -1,0 +1,6 @@
+set -eu
+for i in $(seq 1 200);do
+ if [ -s long.json ] && [ -s long.npz ]; then exec bash finish long; fi
+ sleep 6
+done
+exit 1

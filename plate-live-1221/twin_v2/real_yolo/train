@@ -1,0 +1,4 @@
+set -eu
+export VISION_DEADLINE=$(($(date +%s)+1800))
+echo "$VISION_DEADLINE" >deadline
+bash gpu.sh fit.py

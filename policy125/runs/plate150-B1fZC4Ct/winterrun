@@ -1,0 +1,7 @@
+set -eu
+root=$HOME/sorbonne-sim
+win=$root/winter-20261216
+export PING_ROOM="$win/scene" PING_DETECTOR=chroma
+export MUJOCO_GL=egl PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+export PYTHONPATH="$PWD:$PWD/common:$win:$win/scene"
+exec "$root/.venv/bin/python" -u "$@"

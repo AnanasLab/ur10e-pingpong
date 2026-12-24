@@ -1,0 +1,5 @@
+acc,contact,n,start_ten,start_stable,start_cm10,start_blocked,best_ten,best_stable,best_cm10,best_blocked,gained,lost
+4.5,random,24,23,22,30.32,0,23,21,29.65,0,1,2
+4.5,d65,24,23,18,26.59,0,23,20,28.27,0,5,3
+6,random,24,23,23,30.25,0,23,22,29.75,0,0,1
+6,d65,24,23,20,26.36,0,23,23,27.97,0,3,0

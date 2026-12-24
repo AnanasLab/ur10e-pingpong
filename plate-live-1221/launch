@@ -1,0 +1,8 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")"
+base=$HOME/sorbonne-sim
+W=$base/winter-20261216
+export PYTHONPATH=$PWD:$W:$W/scene:$HOME/.local/share/sorbonne-align/sdk
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 MUJOCO_GL=egl
+exec "$base/.venv/bin/python" -Bu "$@"

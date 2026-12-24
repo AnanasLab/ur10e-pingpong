@@ -1,0 +1,11 @@
+from pathlib import Path
+src=Path('plant.py').read_text()
+src=src.replace('self.m=m=getmodel(extra)','import copy\n        self.m=m=copy.copy(getmodel(extra))')
+src=src.replace('P=np.array([.1,-1.03,.16])','from plate import FACE as P')
+src=src.replace('BLADE=os.getenv("BLADE","rally")','BLADE="plate"')
+src=src.replace("int(os.getenv('SUB','1'))","24")
+src=src.replace('M[:3]+B@[0.,-.129,HALF]-P','M[:3]-P')
+src=src.replace('vr=self.racket.qvel[:3]+R@np.cross(self.racket.qvel[3:],[0,-.129,HALF])','vr=self.racket.qvel[:3]')
+src=src.replace('            mj.mj_step1(m,d)','            self.contact_model()\n            mj.mj_step1(m,d)')
+src=src.replace('            self.req[:6]=','            self.support_hand()\n            self.req[:6]=')
+Path('dynamics150.py').write_text(src)
