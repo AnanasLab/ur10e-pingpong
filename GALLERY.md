@@ -1,16 +1,19 @@
-# Настольный теннис · видео
+# UR10e · Чеканка на пластине 150 × 150 мм
 
-[К проекту](README.md) · [Скачать из GitHub Releases](https://github.com/AnanasLab/ur10e-pingpong/releases/tag/gallery-v1)
+[К проекту](README.md) · [Все файлы релиза](https://github.com/AnanasLab/ur10e-pingpong/releases/tag/gallery-v1)
 
-Клик по кадру открывает MP4. Длительность указана для готового ролика.
+## 5 222 отскока за 43 минуты 28 секунд
+
+[![Мяч над квадратной пластиной](media/rally-5222.jpg)](https://github.com/AnanasLab/ur10e-pingpong/releases/download/gallery-v1/rally-5222.mp4)
+
+[Основная запись · от ×1 до ×20](https://github.com/AnanasLab/ur10e-pingpong/releases/download/gallery-v1/rally-5222.mp4) · [Как проверяли счётчик](README.md#серия-на-реальном-стенде)
+
+## Траектория мяча на стенде и в Isaac Sim
 
 | | |
 |:---|:---|
-| [![Реальный стенд · 5 222 отметки счётчика · от ×1 до ×20](media/rally-5222.jpg)](https://github.com/AnanasLab/ur10e-pingpong/releases/download/gallery-v1/rally-5222.mp4)<br>**[Реальный стенд · 5 222 отметки счётчика · от ×1 до ×20](https://github.com/AnanasLab/ur10e-pingpong/releases/download/gallery-v1/rally-5222.mp4)**<br><sub>7:08 · 640 × 480 · 114.7 МБ</sub> | [![Чеканка в симуляции · панорама трёх камер](media/lab-78.jpg)](https://github.com/AnanasLab/ur10e-pingpong/releases/download/gallery-v1/lab-78.mp4)<br>**[Чеканка в симуляции · панорама трёх камер](https://github.com/AnanasLab/ur10e-pingpong/releases/download/gallery-v1/lab-78.mp4)**<br><sub>0:10 · 2100 × 500 · 3.2 МБ</sub> |
-| [![Короткая серия · три ракурса](media/lab-78-short.jpg)](https://github.com/AnanasLab/ur10e-pingpong/releases/download/gallery-v1/lab-78-short.mp4)<br>**[Короткая серия · три ракурса](https://github.com/AnanasLab/ur10e-pingpong/releases/download/gallery-v1/lab-78-short.mp4)**<br><sub>0:05 · 2100 × 500 · 1.6 МБ</sub> | [![Реальный стенд · три синхронных ракурса](media/stand-full.jpg)](https://github.com/AnanasLab/ur10e-pingpong/releases/download/gallery-v1/stand-full.mp4)<br>**[Реальный стенд · три синхронных ракурса](https://github.com/AnanasLab/ur10e-pingpong/releases/download/gallery-v1/stand-full.mp4)**<br><sub>0:55 · 1176 × 472 · 8.7 МБ</sub> |
-| [![Пять касаний · три ракурса](media/stand-five.jpg)](https://github.com/AnanasLab/ur10e-pingpong/releases/download/gallery-v1/stand-five.mp4)<br>**[Пять касаний · три ракурса](https://github.com/AnanasLab/ur10e-pingpong/releases/download/gallery-v1/stand-five.mp4)**<br><sub>0:32 · 1176 × 472 · 4.6 МБ</sub> | [![Замедленная съёмка отскока](media/stand-slow.jpg)](https://github.com/AnanasLab/ur10e-pingpong/releases/download/gallery-v1/stand-slow.mp4)<br>**[Замедленная съёмка отскока](https://github.com/AnanasLab/ur10e-pingpong/releases/download/gallery-v1/stand-slow.mp4)**<br><sub>0:27 · 1176 × 472 · 3.8 МБ</sub> |
 | [![Сопоставление стенда с Isaac Sim · 6352](media/twin-6352.jpg)](https://github.com/AnanasLab/ur10e-pingpong/releases/download/gallery-v1/twin-6352.mp4)<br>**[Сопоставление стенда с Isaac Sim · 6352](https://github.com/AnanasLab/ur10e-pingpong/releases/download/gallery-v1/twin-6352.mp4)**<br><sub>0:11 · 1280 × 800 · 4.1 МБ</sub> | [![Сопоставление стенда с Isaac Sim · 6126](media/twin-6126.jpg)](https://github.com/AnanasLab/ur10e-pingpong/releases/download/gallery-v1/twin-6126.mp4)<br>**[Сопоставление стенда с Isaac Sim · 6126](https://github.com/AnanasLab/ur10e-pingpong/releases/download/gallery-v1/twin-6126.mp4)**<br><sub>0:13 · 1280 × 800 · 5.0 МБ</sub> |
-| [![Три камеры и высота отскока](media/ping-three.jpg)](https://github.com/AnanasLab/ur10e-pingpong/releases/download/gallery-v1/ping-three.mp4)<br>**[Три камеры и высота отскока](https://github.com/AnanasLab/ur10e-pingpong/releases/download/gallery-v1/ping-three.mp4)**<br><sub>0:09 · 1320 × 846 · 4.1 МБ</sub> | [![Рост высоты до 30 см](media/boost-30cm.jpg)](https://github.com/AnanasLab/ur10e-pingpong/releases/download/gallery-v1/boost-30cm.mp4)<br>**[Рост высоты до 30 см](https://github.com/AnanasLab/ur10e-pingpong/releases/download/gallery-v1/boost-30cm.mp4)**<br><sub>0:08 · 1520 × 802 · 1.9 МБ</sub> |
-| [![Детектор мяча · три изображения](media/ping-vision.jpg)](https://github.com/AnanasLab/ur10e-pingpong/releases/download/gallery-v1/ping-vision.mp4)<br>**[Детектор мяча · три изображения](https://github.com/AnanasLab/ur10e-pingpong/releases/download/gallery-v1/ping-vision.mp4)**<br><sub>0:08 · 1200 × 590 · 5.0 МБ</sub> | [![Переворот ракетки](media/flip-180.jpg)](https://github.com/AnanasLab/ur10e-pingpong/releases/download/gallery-v1/flip-180.mp4)<br>**[Переворот ракетки](https://github.com/AnanasLab/ur10e-pingpong/releases/download/gallery-v1/flip-180.mp4)**<br><sub>0:05 · 1320 × 774 · 0.9 МБ</sub> |
-| [![Переменная задержка](media/ping-random.jpg)](https://github.com/AnanasLab/ur10e-pingpong/releases/download/gallery-v1/ping-random.mp4)<br>**[Переменная задержка](https://github.com/AnanasLab/ur10e-pingpong/releases/download/gallery-v1/ping-random.mp4)**<br><sub>0:10 · 1328 × 798 · 2.8 МБ</sub> | [![Постоянная задержка](media/ping-delay.jpg)](https://github.com/AnanasLab/ur10e-pingpong/releases/download/gallery-v1/ping-delay.mp4)<br>**[Постоянная задержка](https://github.com/AnanasLab/ur10e-pingpong/releases/download/gallery-v1/ping-delay.mp4)**<br><sub>0:10 · 1328 × 798 · 3.0 МБ</sub> |
-| [![Камера симулятора · подъём мяча](media/boost-camera.jpg)](https://github.com/AnanasLab/ur10e-pingpong/releases/download/gallery-v1/boost-camera.mp4)<br>**[Камера симулятора · подъём мяча](https://github.com/AnanasLab/ur10e-pingpong/releases/download/gallery-v1/boost-camera.mp4)**<br><sub>0:08 · 1280 × 800 · 2.1 МБ</sub> |   |
+
+На кадры двух камер наложены прогнозы полёта. По расхождению меток видно, как меняется ошибка после удара.
+
+[Архив ранних опытов с круглой ракеткой](PROTOTYPES.md)
